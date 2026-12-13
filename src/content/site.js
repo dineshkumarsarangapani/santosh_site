@@ -24,7 +24,7 @@ export const site = {
     location: 'London, United Kingdom',
     // Shown under the label "Work status". Run `npm run cv:pdf` after changing it.
     rightToWork: 'Graduate visa, valid until December 2028',
-    focus: ['Actuarial analysis', 'Health insurance pricing', 'Private medical insurance', 'Insurance strategy'],
+    focus: ['Actuarial analysis', 'Health insurance pricing', 'Health insurance subject matter expert', 'Insurance strategy'],
   },
 
   // Photo stack in the header; the first one shows first.
@@ -101,8 +101,8 @@ export const site = {
     },
     {
       title: 'UK market',
-      stat: 'PMI', statLabel: 'private medical insurance',
-      items: ['FCA Consumer Duty', 'UK GDPR', 'Insurance Fraud Bureau'],
+      stat: 'SME', statLabel: 'health insurance subject matter expert',
+      items: ['PMI', 'Health cash plans', 'Dental plans', 'Critical illness', 'FCA Consumer Duty', 'UK GDPR'],
     },
   ],
 
@@ -324,7 +324,7 @@ export const site = {
   seo: {
     title: 'Dr Santosh Kumar Sarangapani — Actuarial Analyst, Health Insurance Pricing and PMI, London',
     description:
-      'Actuarial analyst in London seeking actuarial analyst, associate, pricing and PMI roles. MSc Actuarial Management (Distinction), 11 of 13 IFoA exams, eight years in health insurance pricing, claims and fraud.',
+      'Actuarial analyst in London seeking actuarial analyst, associate, pricing and health insurance roles. MSc Actuarial Management (Distinction), 11 of 13 IFoA exams, eight years in health insurance pricing, claims and fraud.',
     image: '/og-image.jpg',
     // Paste the codes from Google Search Console and Bing Webmaster Tools (HTML tag method).
     verification: { google: null, bing: null },
