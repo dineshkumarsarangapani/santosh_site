@@ -92,18 +92,22 @@
 .panel-bar span { width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .6; }
 .panel-bar span + span { background: var(--gold); }
 .panel-bar span + span + span { background: #fff; margin-right: 6px; }
-.scene-sheet { left: 3%; bottom: 8%; width: 400px; transform: rotate(-3deg); }
+.scene-sheet { left: 3%; bottom: 8%; width: 470px; transform: rotate(-3deg); font-size: 12px; }
 .scene-sheet table { border-collapse: collapse; width: 100%; }
-.scene-sheet td { border: 1px solid rgba(255,255,255,.14); padding: 3px 8px; text-align: right; }
+.scene-sheet td { border: 1px solid rgba(255,255,255,.14); padding: 3px 7px; text-align: right; }
 .scene-sheet td:first-child { text-align: left; }
 .scene-sheet tr.head td { color: var(--gold); font-weight: 700; }
 .scene-sheet tr { animation: rowIn 14s infinite; animation-delay: calc(var(--i) * .35s); opacity: 0; }
-.scene-code { left: 47%; top: 3%; width: 440px; height: 215px; }
+.scene-code { left: 47%; top: 3%; width: 470px; height: 350px; font-size: 12px; line-height: 1.45; }
 .scene-code pre { margin: 0; padding: 12px 14px; white-space: pre; color: #DCE6F5; }
 .caret { display: inline-block; width: 7px; height: 14px; background: var(--gold); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
 .scene-dist { right: 2%; top: 46%; width: 420px; }
 .scene-dist svg { display: block; width: 100%; }
 .axis { stroke: rgba(255,255,255,.4); stroke-width: 1.5; }
+.dist-mark { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: .8; }
+.dist-title, .dist-label, .dist-tick { fill: #E8EEF7; font: 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dist-title { fill: var(--gold); }
+.dist-tick { text-anchor: middle; opacity: .8; }
 .hist-bar { fill: var(--red); transform-box: fill-box; transform-origin: bottom; animation: barUp 14s infinite; animation-delay: calc(var(--i) * .12s); }
 .dist-curve { fill: none; stroke: var(--gold); stroke-width: 3.5; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 14s infinite; }
 @keyframes rowIn { 0%, 4% { opacity: 0; transform: translateX(-8px); } 10%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }

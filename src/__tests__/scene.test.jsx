@@ -6,7 +6,7 @@ test('hero scene is decorative and shows the claims model', () => {
   const { container } = render(<HeroScene />);
   const root = container.firstChild;
   expect(root).toHaveAttribute('aria-hidden', 'true');
-  expect(container.textContent).toContain('np.random.lognormal');
+  expect(container.textContent).toContain('sm.families.Poisson()');
   expect(container.querySelector('path.dist-curve')).not.toBeNull();
   expect(container.querySelectorAll('rect.hist-bar').length).toBeGreaterThan(8);
 });
