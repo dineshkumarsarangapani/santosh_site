@@ -43,21 +43,21 @@ describe('site content rules', () => {
     expect(site.projects.map((p) => p.group)).toEqual(['career', 'career', 'career', 'study', 'study']);
     const byId = Object.fromEntries(site.projects.map((p) => [p.id, p]));
     expect(byId['auto-adjudication'].partner).toBe('Vitraya Technologies');
-    expect(byId['auto-adjudication'].result).toContain('190 ms');
+    expect(byId['auto-adjudication'].result).toContain('7.3 milliseconds');
     expect(byId.fraud.partner).toBe('BCG');
     const gad = byId.gad;
     expect(`${gad.problem} ${gad.did} ${gad.result}`).not.toMatch(/\d/);
   });
   test('proof numbers match the agreed figures', () => {
-    expect(site.proof.map((p) => p.value)).toEqual(['£12.2M', '28%', '190 ms', '11 of 13']);
-    expect(site.impact.fraud.at(-1).value).toBe(12.2);
-    expect(site.impact.turnaround.after).toBe('190 ms');
+    expect(site.proof.map((p) => p.value)).toEqual(['£10.6M', '28%', '7.3 ms', '11 of 13']);
+    expect(site.impact.fraud.at(-1).value).toBe(10.6);
+    expect(site.impact.turnaround.after).toBe('7.3 ms');
   });
   test('right to work is always stated', () => {
     expect(site.profile.rightToWork).toBeTruthy();
   });
   test('testimonials', () => {
-    expect(site.testimonials.map((t) => t.name)).toEqual(['Subbiah M', 'Dr S. Guru Mageswaran', 'Dr U. Hari Hara Sudan']);
+    expect(site.testimonials.map((t) => t.name)).toEqual(['Subbiah M', 'Mrinal Sinha', 'Dr S. Guru Mageswaran', 'Dr U. Hari Hara Sudan']);
   });
   test('features and contact', () => {
     expect(site.features.businessIdeas).toBe(false);

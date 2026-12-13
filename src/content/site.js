@@ -14,7 +14,7 @@ export const site = {
     title: 'Business-led Actuarial Professional',
     subtitle: 'Dentist (BDS) · MSc Actuarial Management, Distinction · 11 of 13 IFoA exams',
     statement:
-      'Actuarial professional with eight years in health insurance, including head of a pricing division. I bring actuarial methods, clinical training and real claims experience to pricing and product decisions.',
+      'I’m a calm, curious actuarial professional with eight years in health insurance. I love building pricing models, finding the story behind the data and seeing a business problem through from start to finish.',
     // Summary paragraph at the top of the CV.
     cvSummary:
       'Eight years in health insurance, rising from trainee to head of a 25-person pricing division at Star Health, then National Head of Investigation and Fraud Mitigation at Cholamandalam MS. I came to actuarial work from the inside: underwriting, claims, provider pricing and fraud, with a clinical background as a dentist. I combine that operational and clinical view with actuarial methods to turn models into decisions that cut claim costs.',
@@ -29,17 +29,17 @@ export const site = {
 
   // Photo stack in the header; the first one shows first.
   photos: [
+    { src: '/photos/casual.jpg', alt: 'Santosh smiling on a boat trip' },
     { src: '/photos/blazer.jpg', alt: 'Dr Santosh Kumar Sarangapani in a grey blazer' },
     { src: '/photos/bayes.jpg', alt: 'Santosh at Bayes Business School, London' },
     { src: '/photos/portrait.jpg', alt: 'Formal portrait of Dr Santosh Kumar Sarangapani' },
-    { src: '/photos/casual.jpg', alt: 'Santosh smiling on a boat trip' },
   ],
 
   // The four numbers under the header. Figures match `impact` below.
   proof: [
-    { value: '£12.2M', label: 'fraud savings in one year', detail: '₹114 crore, FY24-25, Cholamandalam MS, with BCG' },
+    { value: '£10.6M', label: 'fraud savings in one year', detail: '₹115 crore, FY24-25, Cholamandalam MS, with BCG' },
     { value: '28%', label: 'fewer fraudulent claims', detail: 'FY24-25 against the year before' },
-    { value: '190 ms', label: 'claim approval, down from 4 hours', detail: 'Star Health with Vitraya: 16% of claims approved automatically, 99.2% matching a human reviewer' },
+    { value: '7.3 ms', label: 'claim decision, down from 6–8 hours', detail: 'Star Health with Vitraya, across 15,000 hospitals: 16% of claims approved automatically, 99.2% matching a human reviewer' },
     { value: '11 of 13', label: 'IFoA actuarial exams passed', detail: 'CM2 and CB3 in April 2027' },
   ],
 
@@ -62,12 +62,12 @@ export const site = {
 
   about: {
     paragraphs: [
-      'I trained as a dentist in Chennai and spent four years in clinical practice. I moved into health insurance as a medical advisor at a TPA, then joined Star Health as a trainee in underwriting and claims and rose to Division Head. Most recently I led investigation and fraud mitigation nationally at Cholamandalam MS.',
-      'Most of the decisions I made were really pricing decisions, so I came to London to learn the actuarial side properly. I finished an MSc in Actuarial Management at Bayes Business School with Distinction, and I have passed 11 of the 13 IFoA exams.',
-      'My clinical training is why I read claims, medical evidence and provider behaviour differently. I now want to bring all three views, clinical, operational and actuarial, to a UK insurer.',
+      'I trained as a dentist in Chennai and spent four years in clinical practice. I always liked numbers and patterns more than procedures, and in the clinic I saw how much claims and pricing decisions affect patients. So I moved into health insurance: first as a medical advisor at a TPA, then at Star Health, where I joined as a trainee and rose to Division Head of Pricing. Most recently I led investigation and fraud mitigation nationally at Cholamandalam MS.',
+      'The work I’m proudest of is bringing straight-through processing to Star Health. Claims that took 6–8 hours to decide now get an answer in milliseconds, across 15,000 hospitals, and it put the company in the spotlight.',
+      'Most of my decisions were really pricing decisions, so I came to London to learn the actuarial side properly. I finished an MSc in Actuarial Management at Bayes Business School with Distinction, and I have passed 11 of the 13 IFoA exams. Now I want to bring my clinical, business and actuarial views together in a UK actuarial team.',
     ],
     // One line about life outside work. Leave null to hide it.
-    outsideWork: 'Outside work I enjoy cooking, sightseeing, long walks and watching films.',
+    outsideWork: 'Outside work you’ll find me cooking biryani, exploring London on foot, or watching a feel-good film or a good thriller.',
     photo: { src: '/photos/bayes.jpg', alt: 'Santosh at Bayes Business School, London', width: 640, height: 800 },
   },
 
@@ -130,7 +130,7 @@ export const site = {
       partner: 'BCG',
       problem: 'Fraudulent health, accident and travel claims were driving up loss ratios.',
       did: 'Set the fraud strategy. BCG built a predictive model from claim patterns and provider behaviour; I analysed its parameters, validated it and signed it off.',
-      result: '28% fewer fraudulent claims than the year before; savings of about £9.6M (FY23-24) and £12.2M (₹114 crore, FY24-25).',
+      result: '28% fewer fraudulent claims than the year before; savings grew from about £0.8M (₹80 million, FY23-24) to about £10.6M (₹115 crore, FY24-25).',
     },
     {
       id: 'auto-adjudication',
@@ -140,7 +140,7 @@ export const site = {
       partner: 'Vitraya Technologies',
       problem: 'Manual claim approval took hours and slowed patients and hospitals.',
       did: 'Designed and rolled out an automated claims approval workflow with standard adjudication rules.',
-      result: '16% of claims now approved automatically (straight-through processing), with decision time cut from 4 hours to 190 ms. 99.2% of automatic decisions matched a human reviewer.',
+      result: '16% of claims now approved automatically (straight-through processing), with decision time cut from 6–8 hours to 7.3 milliseconds across 15,000 hospitals. 99.2% of automatic decisions matched a human reviewer.',
     },
     {
       id: 'gad',
@@ -164,10 +164,10 @@ export const site = {
 
   impact: {
     fraud: [
-      { label: 'FY23-24', value: 9.6 },
-      { label: 'FY24-25', value: 12.2 },
+      { label: 'FY23-24', value: 0.8 },
+      { label: 'FY24-25', value: 10.6 },
     ],
-    turnaround: { before: '4 hours', after: '190 ms' },
+    turnaround: { before: '6–8 hours', after: '7.3 ms' },
     disputes: 40,
     severity: 14,
     ifoa: { done: 11, total: 13 },
@@ -185,8 +185,8 @@ export const site = {
       period: 'Mar 2023 – Aug 2025',
       roles: [{ title: 'National Head – Investigation & Fraud Mitigation (Health, Accident & Travel)' }],
       bullets: [
-        'Led 5 regional fraud managers covering every Indian state, about 10,000 claims a year and a budget of about £0.5–0.6M (₹50–60 million), coordinating internal analysts and outsourced investigation teams.',
-        'Set the fraud strategy, and validated and signed off a predictive model built by BCG: 28% fewer fraudulent claims than the year before, about £12.2M (₹114 crore) saved in FY24-25.',
+        'Led 5 regional fraud managers covering every Indian state, about 10,000 claims a year and a budget of about £0.5M (₹50–60 million), coordinating internal analysts and outsourced investigation teams.',
+        'Set the fraud strategy, and validated and signed off a predictive model built by BCG: 28% fewer fraudulent claims than the year before, about £10.6M (₹115 crore) saved in FY24-25.',
         'Directed field investigations with police, lawyers, courts and forensic experts on deterrence action.',
         'Built a company-wide fraud prevention strategy using predictive analytics: 40% faster fraud identification.',
         'Reported national fraud trends and insights to C-suite to shape underwriting and product decisions.',
@@ -198,13 +198,13 @@ export const site = {
       org: 'Star Health and Allied Insurance',
       period: 'Sep 2018 – Feb 2023',
       roles: [
-        { title: 'Division Head, Pricing (Assistant General Manager), team of 25 across India, budget of about £2.1M (₹200 million)', period: 'Jun 2022 – Feb 2023' },
+        { title: 'Division Head, Pricing (Assistant General Manager), team of 25 across India, budget of about £1.8M (₹200 million)', period: 'Jun 2022 – Feb 2023' },
         { title: 'Deputy Head of Department, team of 8 across India', period: 'Oct 2020 – Jun 2022' },
         { title: 'Manager, team of 2, southern India', period: 'Apr 2019 – Sep 2020' },
         { title: 'Trainee – Medical Underwriting & Claims', period: 'Sep 2018 – Feb 2019' },
       ],
       bullets: [
-        'Claims auto-adjudication with Vitraya Technologies: 16% of claims approved automatically, decision time from 4 hours to 190 ms, 99.2% matching a human reviewer.',
+        'Claims auto-adjudication with Vitraya Technologies: 16% of claims approved automatically, decision time from 6–8 hours to 7.3 ms across 15,000 hospitals, 99.2% matching a human reviewer.',
         'Hospital and lab pricing strategy: 40% fewer payment disputes, at least 14% lower claim severity.',
         'Monitored loss ratio by agent, broker and location against targets and reported gaps to top management.',
         'Medical underwriting: assessed proposals, requested tests and advised products from lab findings; recommended new products from demand-gap analysis.',
@@ -247,6 +247,14 @@ export const site = {
       quote:
         'His ability to integrate financial, medical, and IT insights with innovative approaches makes him uniquely effective in navigating complex challenges.',
       pdf: '/references/subbiah.pdf',
+    },
+    {
+      name: 'Mrinal Sinha',
+      role: 'CEO',
+      org: 'Vitraya Technologies',
+      quote:
+        'I witnessed Santosh’s exceptional ability to combine his medical knowledge with data analysis, to drive technology development.',
+      pdf: '/references/mrinal-sinha.pdf',
     },
     {
       name: 'Dr S. Guru Mageswaran',

@@ -2,13 +2,14 @@
    lines, numbers and highlights. No full red or yellow bands, and no
    gradients, glows or frosted glass. */
 :root {
-  --navy: #0B1F3A;
+  --navy: #0A1A31;
   --navy-2: #142B4D;
   --navy-3: #1F3A63;
   --red: #C8102E;
   --red-dark: #A00D25;
-  --gold: #F2B705;
-  --gold-dark: #C99600;
+  /* Deeper, warmer gold (his choice) */
+  --gold: #D9A62E;
+  --gold-dark: #A87F12;
   --ink: #1A1F29;
   --muted: #5B6472;
   --line: #E4E1DA;

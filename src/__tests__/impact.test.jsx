@@ -10,7 +10,7 @@ test('impact section with labelled charts', () => {
   expect(within(section).getByRole('heading', { name: 'Track record' })).toBeInTheDocument();
   const figs = within(section).getAllByRole('img');
   const names = figs.map((f) => f.getAttribute('aria-label')).join(' | ');
-  ['£9.6M', '£12.2M', '4 hours', '190 ms', '40%', '14%', '11 of 13 IFoA exams'].forEach((v) => expect(names).toContain(v));
+  ['£0.8M', '£10.6M', '6–8 hours', '7.3 ms', '40%', '14%', '11 of 13 IFoA exams'].forEach((v) => expect(names).toContain(v));
 });
 
 test('impact comes before projects', () => {

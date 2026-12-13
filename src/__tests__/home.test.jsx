@@ -40,7 +40,7 @@ test('credentials line', () => {
 test('track record comes straight after the hero, with every figure readable as text', () => {
   renderHome();
   const impact = document.getElementById('impact');
-  ['£12.2M', '190 ms', '40%', '14%'].forEach((v) => expect(impact.textContent).toContain(v));
+  ['£10.6M', '7.3 ms', '40%', '14%'].forEach((v) => expect(impact.textContent).toContain(v));
   expect(follows(screen.getByRole('heading', { level: 1 }), impact)).toBe(true);
 });
 
@@ -75,11 +75,11 @@ test('what I bring shows the five strengths', () => {
   expect(titles).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership', 'UK market']);
 });
 
-test('three references each with a reference letter PDF', () => {
+test('four references each with a reference letter PDF', () => {
   renderHome();
   const section = document.getElementById('references');
   const cards = within(section).getAllByRole('article');
-  expect(cards).toHaveLength(3);
+  expect(cards).toHaveLength(4);
   cards.forEach((c) => expect(within(c).getByRole('link', { name: /reference letter/i }).getAttribute('href')).toMatch(/\.pdf$/));
 });
 
