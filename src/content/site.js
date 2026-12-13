@@ -190,6 +190,7 @@ export const site = {
         'Directed field investigations with police, lawyers, courts and forensic experts on deterrence action.',
         'Built a company-wide fraud prevention strategy using predictive analytics: 40% faster fraud identification.',
         'Reported national fraud trends and insights to C-suite to shape underwriting and product decisions.',
+        'Received the company Excellence Award for the fraud detection work.',
         'Left in August 2025 to study full time in London.',
       ],
     },
@@ -239,6 +240,14 @@ export const site = {
   ],
 
   testimonials: [
+    {
+      name: 'Subbiah M',
+      role: 'National Head – Motor Third Party',
+      org: 'Cholamandalam MS General Insurance',
+      quote:
+        'His ability to integrate financial, medical, and IT insights with innovative approaches makes him uniquely effective in navigating complex challenges.',
+      pdf: '/references/subbiah.pdf',
+    },
     {
       name: 'Dr S. Guru Mageswaran',
       role: 'Joint Vice President',

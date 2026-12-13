@@ -75,11 +75,11 @@ test('what I bring shows the five strengths', () => {
   expect(titles).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership', 'UK market']);
 });
 
-test('two references each with a reference letter PDF', () => {
+test('three references each with a reference letter PDF', () => {
   renderHome();
   const section = document.getElementById('references');
   const cards = within(section).getAllByRole('article');
-  expect(cards).toHaveLength(2);
+  expect(cards).toHaveLength(3);
   cards.forEach((c) => expect(within(c).getByRole('link', { name: /reference letter/i }).getAttribute('href')).toMatch(/\.pdf$/));
 });
 

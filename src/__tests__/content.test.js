@@ -57,7 +57,7 @@ describe('site content rules', () => {
     expect(site.profile.rightToWork).toBeTruthy();
   });
   test('testimonials', () => {
-    expect(site.testimonials.map((t) => t.name)).toEqual(['Dr S. Guru Mageswaran', 'Dr U. Hari Hara Sudan']);
+    expect(site.testimonials.map((t) => t.name)).toEqual(['Subbiah M', 'Dr S. Guru Mageswaran', 'Dr U. Hari Hara Sudan']);
   });
   test('features and contact', () => {
     expect(site.features.businessIdeas).toBe(false);
