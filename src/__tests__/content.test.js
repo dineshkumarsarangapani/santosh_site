@@ -34,9 +34,8 @@ describe('site content rules', () => {
   });
   test('tiles', () => {
     expect(site.tiles.map((t) => t.title)).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership', 'UK market']);
-    const tech = site.tiles[0].items.join(' | ');
-    expect(tech).toContain('R, Python, SQL, Excel');
-    expect(tech).toContain('GLMs, GBMs, GAMs');
+    expect(site.tiles[0].items).toEqual(expect.arrayContaining(['R', 'Python', 'SQL', 'Excel', 'GLMs', 'GBMs', 'GAMs']));
+    site.tiles.forEach((t) => { expect(t.stat).toBeTruthy(); expect(t.statLabel).toBeTruthy(); });
   });
   test('projects', () => {
     expect(site.projects.map((p) => p.id)).toEqual(['provider-pricing', 'fraud', 'auto-adjudication', 'gad', 'pmi']);

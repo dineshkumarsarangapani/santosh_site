@@ -6,6 +6,7 @@ import useTilt from '../visuals/useTilt';
 import PhotoStack from '../visuals/PhotoStack';
 import CountUp from '../visuals/CountUp';
 import HeroScene from '../visuals/HeroScene';
+import TileIcon from './TileIcon';
 
 export default function Hero() {
   const { profile, credentials, tiles, contact, photos } = site;
@@ -48,8 +49,14 @@ export default function Hero() {
         <ul className="tiles" aria-label="What I bring">
           {tiles.map((t) => (
             <li key={t.title} className="tile" data-look>
-              <h3>{t.title}</h3>
-              <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
+              <div className="tile-top">
+                <span className="tile-badge"><TileIcon name={t.title} /></span>
+                <h3>{t.title}</h3>
+              </div>
+              <p className="tile-stat"><strong>{t.stat}</strong><span>{t.statLabel}</span></p>
+              <ul className="tile-tags">
+                {t.items.map((i, n) => <li key={i} style={{ '--n': n }}>{i}</li>)}
+              </ul>
             </li>
           ))}
         </ul>

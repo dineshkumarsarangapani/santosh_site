@@ -77,26 +77,32 @@ export const site = {
     'Led national teams',
   ],
 
+  // "What I bring" tiles in the hero: one headline figure, then short tags.
   tiles: [
     {
       title: 'Technical',
-      items: ['IFoA 11/13 · MSc Distinction', 'R, Python, SQL, Excel modelling', 'Power BI and Tableau', 'GLMs, GBMs, GAMs'],
+      stat: '11/13', statLabel: 'IFoA exams, MSc Distinction',
+      items: ['R', 'Python', 'SQL', 'Excel', 'Power BI', 'Tableau', 'GLMs', 'GBMs', 'GAMs'],
     },
     {
       title: 'Commercial',
-      items: ['Product and pricing strategy', 'Loss ratio and claims leakage', 'Provider and hospital network management', 'Demand-gap analysis'],
+      stat: '40%', statLabel: 'fewer payment disputes from hospital pricing',
+      items: ['Pricing strategy', 'Loss ratio', 'Claims leakage', 'Hospital networks', 'Demand-gap analysis'],
     },
     {
       title: 'Clinical',
-      items: ['Dentist (BDS)', 'Reads claims and medical evidence', 'Medical underwriting judgement'],
+      stat: '4 yrs', statLabel: 'as a dentist before insurance',
+      items: ['Dentist (BDS)', 'Reads medical evidence', 'Underwriting judgement'],
     },
     {
       title: 'Leadership',
-      items: ['National Head of Investigations', 'Special investigations unit (SIU) work with police and courts', 'Rose from trainee to Division Head'],
+      stat: '25', statLabel: 'people led as Division Head, Pricing',
+      items: ['National Head', 'Trainee to Division Head', 'Police and courts liaison'],
     },
     {
       title: 'UK market',
-      items: ['Private medical insurance (PMI)', 'FCA Consumer Duty', 'UK GDPR', 'Insurance Fraud Bureau'],
+      stat: 'PMI', statLabel: 'private medical insurance',
+      items: ['FCA Consumer Duty', 'UK GDPR', 'Insurance Fraud Bureau'],
     },
   ],
 
