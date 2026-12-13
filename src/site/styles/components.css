@@ -150,7 +150,7 @@
 .impact-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .chart { position: relative; margin: 0; background: var(--navy); border-radius: 12px; border-top: 5px solid var(--red); padding: 20px; display: flex; flex-direction: column; transition: transform .25s; }
 
-.chart:hover { transform: translateY(-3px); }
+
 .chart-title { font-weight: 700; color: #fff; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
 .chart-caption { margin: 12px 0 0; color: #C3CEDF; font-size: .86rem; }
 .bars { display: grid; gap: 14px; margin-top: auto; }
@@ -187,7 +187,7 @@
 .cards.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .card { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--red); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
 .cards .card:nth-child(even) { border-top-color: var(--gold); }
-.card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11,31,58,.12); }
+.card:hover { box-shadow: 0 14px 30px rgba(11,31,58,.14); }
 .card h4 { font-size: 1.15rem; margin-bottom: .3em; }
 .card-org { color: var(--muted); font-size: .9rem; }
 .card-org strong { color: var(--navy); }
@@ -199,7 +199,9 @@
 /* ---------- Timeline ---------- */
 .timeline { list-style: none; padding: 0; margin: 0; border-left: 4px solid var(--navy); }
 .timeline-item { position: relative; padding: 0 0 36px 28px; }
-.timeline-item::before { content: ''; position: absolute; left: -12px; top: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); border: 4px solid var(--red); }
+/* Each timeline dot is a little eye that watches the mouse */
+.tl-eye { position: absolute; left: -15px; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--red); display: grid; place-items: center; }
+.tl-eye .pupil { width: 10px; height: 10px; border-radius: 50%; background: var(--navy); box-shadow: inset -2px -2px 0 var(--gold); transform: translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 4px)); }
 .timeline-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
 .timeline-head h3 { margin: 0; }
 .period { color: var(--muted); font-size: .9rem; font-weight: 400; }
@@ -328,6 +330,7 @@
   .tiles { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) {
+  .skyline { height: 90px; }
   .tiles { grid-template-columns: 1fr; }
   .hero-actions .btn { flex: 1 1 auto; text-align: center; }
   .facts > div { grid-template-columns: 1fr; gap: 2px; }
@@ -339,6 +342,46 @@
   .cv .cv-contact { text-align: left; }
 }
 
+/* ---------- Playful: things turn to look at the mouse ----------
+   lib/look.js sets --lx and --ly (-1 to 1) on every [data-look] element,
+   only on screens with a mouse and only without reduced motion. */
+.look-on [data-look] { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .25s; will-change: transform; }
+.look-on .tile, .look-on .chart, .look-on .card, .look-on .quals li, .look-on .post-list li {
+  transform: perspective(900px) rotateY(calc(var(--lx, 0) * 7deg)) rotateX(calc(var(--ly, 0) * -7deg)); }
+/* Role badges turn their heads towards you */
+.look-on .role-list li { transform: perspective(500px) rotateY(calc(var(--lx, 0) * 24deg)) rotateX(calc(var(--ly, 0) * -12deg)); }
+.look-on .about-photo { transform: perspective(900px) rotateY(calc(var(--lx, 0) * 14deg)) rotateX(calc(var(--ly, 0) * -10deg)); }
+.look-on .brand-mark { transform: rotate(calc(var(--lx, 0) * 14deg)); }
+/* Magnetic buttons and chips: drift towards a nearby mouse */
+.look-on .btn[data-look] { transform: translate(calc(var(--lx, 0) * 8px), calc(var(--ly, 0) * 6px)); }
+.look-on .clinical li { transform: translate(calc(var(--lx, 0) * 6px), calc(var(--ly, 0) * 5px)); }
+/* A big quote mark on each reference that tilts towards the mouse */
+.quote { position: relative; }
+.quote::after { content: '\201D'; position: absolute; right: 18px; top: -6px; font: 700 5rem/1 var(--font-serif); color: var(--gold); opacity: .55; transform: rotate(calc(var(--lx, 0) * 18deg)); transition: transform .35s; pointer-events: none; }
+
+/* Eyes (blog and 404) */
+.eyes { display: inline-flex; gap: 6px; vertical-align: middle; margin-left: 10px; }
+.eye { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); display: inline-grid; place-items: center; animation: eyeBlink 6s infinite; }
+.eye .pupil { width: 11px; height: 11px; border-radius: 50%; background: var(--navy); box-shadow: inset -2px -2px 0 var(--red); transform: translate(calc(var(--lx, 0) * 6px), calc(var(--ly, 0) * 6px)); transition: transform .12s; }
+.eyes-big { margin: 0 0 24px; gap: 14px; }
+.eyes-big .eye { width: 96px; height: 96px; border-width: 6px; }
+.eyes-big .pupil { width: 36px; height: 36px; box-shadow: inset -6px -6px 0 var(--red); transform: translate(calc(var(--lx, 0) * 22px), calc(var(--ly, 0) * 22px)); }
+.lost { text-align: center; }
+.lost h1::after { display: none; }
+@keyframes eyeBlink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(.1); } }
+
+/* London skyline at the foot of "Bringing it to the UK" */
+.skyline { position: relative; height: 150px; margin: 36px -20px -76px; overflow: hidden; pointer-events: none; }
+.skyline svg { position: absolute; left: -40px; right: -40px; bottom: 0; width: calc(100% + 80px); height: 100%; }
+.sky-back { fill: rgba(255,255,255,.07); transform: translateX(calc(var(--lx, 0) * -14px)); transition: transform .5s; }
+.sky-front { fill: #060F1F; transform: translateX(calc(var(--lx, 0) * -32px)); transition: transform .5s; }
+.sky-front .eye-wheel { fill: none; stroke: #060F1F; stroke-width: 7; stroke-dasharray: 10 8; transform-box: fill-box; transform-origin: center; animation: wheel 60s linear infinite; }
+.sky-front .clock { fill: var(--gold); }
+@keyframes wheel { to { transform: rotate(360deg); } }
+
+/* Reading progress on blog posts */
+.reading-bar { position: fixed; left: 0; right: 0; top: 0; height: 4px; background: var(--red); transform-origin: 0 50%; z-index: 70; }
+
 /* ---------- Reduced motion: nothing moves ---------- */
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -346,14 +389,14 @@
   .scene tr { opacity: 1; }
   .dist-curve { stroke-dashoffset: 0; }
   .stack-card, .bar-fill, .gauge-fill, .ring-seg, .chart, .card { transition: none; }
-  .card:hover, .chart:hover { transform: none; }
+  .eye, .sky-front .eye-wheel { animation: none; }
 }
 
 /* ---------- Print ---------- */
 @media print {
   @page { size: A4; margin: 12mm 14mm; }
   body { background: #fff; color: #000; font-size: 10pt; line-height: 1.38; }
-  .site-header, .site-footer, .cookie, .no-print, .hero-actions, .logo-bar, .skip-link, .about-photo, .scene, .hero-photo { display: none !important; }
+  .site-header, .site-footer, .cookie, .no-print, .hero-actions, .logo-bar, .skip-link, .about-photo, .scene, .hero-photo, .skyline, .eyes, .reading-bar { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .hero, #impact, #uk, #references, #contact { background: #fff !important; color: #000; }
   .hero::before, .hero::after { display: none; }

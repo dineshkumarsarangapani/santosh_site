@@ -5,7 +5,7 @@ export default function Gauge({ title, percent, prefix = '−', ariaLabel, capti
   const [ref, on] = useAnimate();
   const len = Math.PI * 80; // semicircle r=80
   return (
-    <figure ref={ref} className={on ? 'chart chart-on' : 'chart'}>
+    <figure ref={ref} className={on ? 'chart chart-on' : 'chart'} data-look>
       <figcaption className="chart-title">{title}</figcaption>
       <svg role="img" aria-label={ariaLabel} viewBox="0 0 200 120" className="gauge">
         <path d="M20 100 A80 80 0 0 1 180 100" className="gauge-track" />

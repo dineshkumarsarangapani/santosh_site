@@ -10,8 +10,8 @@ export default function Contact() {
       <div className="contact">
         <p className="cv-line">{cvLine}</p>
         <div className="contact-actions">
-          <Link className="btn btn-gold" to="/cv">View CV</Link>
-          {cvPdf && <a className="btn btn-ghost" href={cvPdf} download>Download PDF</a>}
+          <Link className="btn btn-gold" to="/cv" data-look="near">View CV</Link>
+          {cvPdf && <a className="btn btn-ghost" href={cvPdf} download data-look="near">Download PDF</a>}
         </div>
         <ul className="contact-list">
           <li><span>Email</span><a href={`mailto:${email}`}>{email}</a></li>

@@ -6,7 +6,7 @@ export default function ProgressRing({ done, total, title, caption }) {
   const r = 70, c = 2 * Math.PI * r, gap = 6;
   const seg = c / total - gap;
   return (
-    <figure ref={ref} className={on ? 'chart chart-on' : 'chart'}>
+    <figure ref={ref} className={on ? 'chart chart-on' : 'chart'} data-look>
       <figcaption className="chart-title">{title}</figcaption>
       <svg role="img" aria-label={`${done} of ${total} IFoA exams`} viewBox="0 0 180 180" className="ring">
         <g transform="rotate(-90 90 90)">

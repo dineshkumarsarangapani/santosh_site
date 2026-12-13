@@ -9,7 +9,7 @@ export default function LookingFor() {
       {summary && <p className="looking-summary">{summary}</p>}
       <div className="two-col">
         <ul className="role-list" aria-label="Target roles">
-          {roles.map((r) => <li key={r}>{r}</li>)}
+          {roles.map((r) => <li key={r} data-look>{r}</li>)}
         </ul>
         <dl className="facts">
           <div><dt>Where</dt><dd>{where}</dd></div>

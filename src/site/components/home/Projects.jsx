@@ -14,7 +14,7 @@ export default function Projects() {
           <h3 className="group-title">{g.title}</h3>
           <div className="cards">
             {site.projects.filter((p) => p.group === g.key).map((p) => (
-              <article key={p.id} className="card project">
+              <article key={p.id} className="card project" data-look>
                 <h4>{p.title}</h4>
                 <p className="card-org">{p.org}{p.partner && <> · with <strong>{p.partner}</strong></>}</p>
                 <dl>

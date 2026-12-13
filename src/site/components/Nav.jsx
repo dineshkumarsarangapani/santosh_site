@@ -18,7 +18,7 @@ export default function Nav() {
     <header className="site-header">
       <div className="container nav-bar">
         <Link to="/" className="brand" onClick={close}>
-          <span className="brand-mark" aria-hidden="true">SK</span>
+          <span className="brand-mark" aria-hidden="true" data-look>SK</span>
           <span className="brand-name">{site.profile.name}</span>
         </Link>
         <button

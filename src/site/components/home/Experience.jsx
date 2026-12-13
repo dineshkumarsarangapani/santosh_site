@@ -7,6 +7,7 @@ export default function Experience() {
       <ol className="timeline">
         {site.experience.map((e) => (
           <li key={e.org} className="timeline-item">
+            <span className="tl-eye" data-look aria-hidden="true"><span className="pupil" /></span>
             <div className="timeline-head">
               <h3>{e.org}</h3>
               <span className="period">{e.period}</span>

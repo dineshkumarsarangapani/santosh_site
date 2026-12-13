@@ -29,8 +29,8 @@ export default function Hero() {
           </dl>
 
           <div className="hero-actions">
-            <Link className="btn btn-primary" to="/cv">View my CV</Link>
-            <a className="btn btn-ghost" href={`mailto:${contact.email}`}>Email me</a>
+            <Link className="btn btn-primary" to="/cv" data-look="near">View my CV</Link>
+            <a className="btn btn-ghost" href={`mailto:${contact.email}`} data-look="near">Email me</a>
             <a className="btn btn-link" href={contact.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </div>
@@ -47,7 +47,7 @@ export default function Hero() {
         </ul>
         <ul className="tiles" aria-label="What I bring">
           {tiles.map((t) => (
-            <li key={t.title} className="tile">
+            <li key={t.title} className="tile" data-look>
               <h3>{t.title}</h3>
               <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
             </li>

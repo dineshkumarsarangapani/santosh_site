@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { posts as allPosts, getPost } from '../lib/blog';
 import { formatDate } from '../lib/date';
+import ReadingBar from '../components/ReadingBar';
 
 export default function BlogPost({ posts = allPosts }) {
   const { slug } = useParams();
@@ -16,6 +17,7 @@ export default function BlogPost({ posts = allPosts }) {
   }
   return (
     <article className="section container narrow post">
+      <ReadingBar />
       <Link className="text-link" to="/blog">← All posts</Link>
       <h1>{post.title}</h1>
       <p className="post-meta">

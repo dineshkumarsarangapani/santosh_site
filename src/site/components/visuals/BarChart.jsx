@@ -5,7 +5,7 @@ export default function BarChart({ title, bars, ariaLabel, caption }) {
   const [ref, on] = useAnimate();
   const max = Math.max(...bars.map((b) => b.value));
   return (
-    <figure ref={ref} className={on ? 'chart chart-on' : 'chart'}>
+    <figure ref={ref} className={on ? 'chart chart-on' : 'chart'} data-look>
       <figcaption className="chart-title">{title}</figcaption>
       <div role="img" aria-label={ariaLabel} className="bars">
         {bars.map((b) => (
