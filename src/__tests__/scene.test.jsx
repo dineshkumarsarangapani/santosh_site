@@ -20,6 +20,6 @@ test('hero shows the photo stack inside a 3D tilt wrapper', async () => {
   const { MemoryRouter } = await import('react-router-dom');
   const { default: Hero } = await import('../site/components/home/Hero');
   const { container } = render(<MemoryRouter><Hero /></MemoryRouter>);
-  expect(container.querySelectorAll('.hero-photo .stack-card')).toHaveLength(4);
+  expect(container.querySelectorAll('.hero-photo .stack-card')).toHaveLength(3);
   expect(container.querySelector('.tilt')).not.toBeNull();
 });

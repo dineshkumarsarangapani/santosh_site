@@ -32,7 +32,6 @@ export const site = {
     { src: '/photos/casual.jpg', alt: 'Santosh smiling on a boat trip' },
     { src: '/photos/blazer.jpg', alt: 'Dr Santosh Kumar Sarangapani in a grey blazer' },
     { src: '/photos/bayes.jpg', alt: 'Santosh at Bayes Business School, London' },
-    { src: '/photos/portrait.jpg', alt: 'Formal portrait of Dr Santosh Kumar Sarangapani' },
   ],
 
   // The four numbers under the header. Figures match `impact` below.
