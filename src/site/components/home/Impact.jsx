@@ -1,7 +1,7 @@
 import { site } from '../../../content/site';
 import Section from './Section';
 import BarChart from '../visuals/BarChart';
-import Gauge from '../visuals/Gauge';
+import Reduction from '../visuals/Reduction';
 import ProgressRing from '../visuals/ProgressRing';
 
 export default function Impact() {
@@ -25,13 +25,14 @@ export default function Impact() {
           ]}
           caption="16% of claims approved automatically · Star Health, with Vitraya"
         />
-        <Gauge
+        <Reduction
           title="Payment disputes"
           percent={disputes}
           ariaLabel={`Payment disputes down ${disputes}%`}
           caption="Fewer payment disputes after provider pricing"
         />
-        <Gauge
+        <Reduction
+          tone="gold"
           title="Claim severity"
           percent={severity}
           ariaLabel={`Claim severity down at least ${severity}%`}
