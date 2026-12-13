@@ -6,7 +6,7 @@ export default function Experience() {
     <Section id="career" kicker="Career" title="Experience" className="section-alt">
       <ol className="timeline">
         {site.experience.map((e) => (
-          <li key={e.org} className="timeline-item">
+          <li key={e.org} id={e.anchor} className="timeline-item">
             <span className="tl-eye" data-look aria-hidden="true"><span className="pupil" /></span>
             <div className="timeline-head">
               <h3>{e.org}</h3>

@@ -127,6 +127,10 @@
 .logos img { display: block; height: 36px; width: auto; max-width: 140px; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .2s, opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
 .logos a:hover img, .logos a:focus-visible img { filter: none; opacity: 1; transform: scale(1.35); }
 .logos a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+/* The entry a logo points to flashes gold when you land on it */
+.timeline-item, .quals li { scroll-margin-top: 110px; }
+.timeline-item:target, .quals li:target { animation: landed 2.6s ease-out; border-radius: 10px; }
+@keyframes landed { 0%, 35% { background-color: rgba(217,166,46,.16); box-shadow: 0 0 0 14px rgba(217,166,46,.16); } 100% { background-color: transparent; box-shadow: 0 0 0 14px transparent; } }
 @media (prefers-reduced-motion: reduce) { .logos a:hover img, .logos a:focus-visible img { transform: none; } }
 
 /* ---------- Sections ---------- */

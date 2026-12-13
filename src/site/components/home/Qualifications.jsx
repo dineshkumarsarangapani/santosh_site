@@ -6,7 +6,7 @@ export default function Qualifications() {
     <Section id="qualifications" kicker="Education" title="Qualifications">
       <ul className="quals">
         {site.qualifications.map((q) => (
-          <li key={q.title} data-look><strong>{q.title}</strong><span>{q.detail}</span></li>
+          <li key={q.title} id={q.anchor} data-look><strong>{q.title}</strong><span>{q.detail}</span></li>
         ))}
       </ul>
     </Section>

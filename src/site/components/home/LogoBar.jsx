@@ -8,7 +8,7 @@ export default function LogoBar() {
         <ul className="logos">
           {site.logos.map((l) => (
             <li key={l.src}>
-              <a href={l.href} target="_blank" rel="noopener noreferrer" title={`${l.alt} (opens in a new tab)`}>
+              <a href={l.href} title={`${l.alt}: see his ${l.href.startsWith('#study') ? 'studies' : 'work'} there`}>
                 <img src={l.src} alt={l.alt} loading="lazy" />
               </a>
             </li>

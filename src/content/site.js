@@ -101,13 +101,13 @@ export const site = {
   ],
 
   logos: [
-    { src: '/star_health_new_logo_4a65bab316.svg', alt: 'Star Health and Allied Insurance', href: 'https://www.starhealth.in' },
-    { src: '/chola_ms.webp', alt: 'Cholamandalam MS General Insurance', href: 'https://www.cholainsurance.com' },
-    { src: '/vidal_health.png', alt: 'Vidal Health TPA', href: 'https://www.vidalhealth.com' },
-    { src: '/bayes-logo.svg', alt: 'Bayes Business School', href: 'https://www.bayes.citystgeorges.ac.uk' },
-    { src: '/bits-pillani-2-1.webp', alt: 'BITS Pilani', href: 'https://www.bits-pilani.ac.in' },
-    { src: '/institute_of_actuaries_of_india.png', alt: 'Institute of Actuaries of India', href: 'https://www.actuariesindia.org' },
-    { src: '/james-lind-institute-logo.png', alt: 'James Lind Institute', href: 'https://jliedu.ch' },
+    { src: '/star_health_new_logo_4a65bab316.svg', alt: 'Star Health and Allied Insurance', href: '#work-star-health' },
+    { src: '/chola_ms.webp', alt: 'Cholamandalam MS General Insurance', href: '#work-chola' },
+    { src: '/vidal_health.png', alt: 'Vidal Health TPA', href: '#work-vidal' },
+    { src: '/bayes-logo.svg', alt: 'Bayes Business School', href: '#study-bayes' },
+    { src: '/bits-pillani-2-1.webp', alt: 'BITS Pilani', href: '#study-bits' },
+    { src: '/institute_of_actuaries_of_india.png', alt: 'Institute of Actuaries of India', href: '#study-iai' },
+    { src: '/james-lind-institute-logo.png', alt: 'James Lind Institute', href: '#study-jli' },
   ],
 
   // Career results first, pricing leading, then UK study projects.
@@ -174,12 +174,14 @@ export const site = {
 
   experience: [
     {
+      anchor: 'work-bayes',
       org: 'Bayes Business School, London',
       period: '2025 – 2026',
       roles: [{ title: 'Full-time MSc Actuarial Management (Distinction)' }],
       bullets: ["Research project on healthy life expectancy, sponsored by the Government Actuary's Department."],
     },
     {
+      anchor: 'work-chola',
       org: 'Cholamandalam MS General Insurance',
       period: 'Mar 2023 – Aug 2025',
       roles: [{ title: 'National Head – Investigation & Fraud Mitigation (Health, Accident & Travel)' }],
@@ -194,6 +196,7 @@ export const site = {
       ],
     },
     {
+      anchor: 'work-star-health',
       org: 'Star Health and Allied Insurance',
       period: 'Sep 2018 – Feb 2023',
       roles: [
@@ -210,6 +213,7 @@ export const site = {
       ],
     },
     {
+      anchor: 'work-vidal',
       org: 'Vidal Health TPA',
       period: 'Sep 2017 – Aug 2018',
       roles: [{ title: 'Senior Medical Advisor' }],
@@ -219,6 +223,7 @@ export const site = {
       ],
     },
     {
+      anchor: 'work-dental',
       org: 'Mother Dental Care, Chennai',
       period: 'Nov 2013 – Aug 2017',
       roles: [{ title: 'Assistant Dental Surgeon' }],
@@ -227,14 +232,14 @@ export const site = {
   ],
 
   qualifications: [
-    { title: 'MSc Actuarial Management — Distinction', detail: 'Bayes Business School, City St George’s, University of London (2026)' },
+    { anchor: 'study-bayes', title: 'MSc Actuarial Management — Distinction', detail: 'Bayes Business School, City St George’s, University of London (2026)' },
     { title: 'IFoA: 11 of 13 exams', detail: 'CM2 and CB3 in April 2027' },
-    { title: 'Institute of Actuaries of India', detail: 'CB3 passed' },
-    { title: 'MBA, Health Care Management', detail: 'BITS Pilani' },
+    { anchor: 'study-iai', title: 'Institute of Actuaries of India', detail: 'CB3 passed' },
+    { anchor: 'study-bits', title: 'MBA, Health Care Management', detail: 'BITS Pilani' },
     { title: 'Bachelor of Dental Surgery (BDS)', detail: 'Tamil Nadu Government Dental College and Hospital' },
     { title: 'Fellowship, Insurance Institute of India', detail: 'Health and general insurance' },
     { title: 'Chartered Insurance Institute (CII) units', detail: 'Healthcare Insurance Products (IF7), Award in General Insurance (W01), Introduction to Risk Management (I11)' },
-    { title: 'PG Diploma, Clinical Research & Pharmacovigilance', detail: 'James Lind Institute' },
+    { anchor: 'study-jli', title: 'PG Diploma, Clinical Research & Pharmacovigilance', detail: 'James Lind Institute' },
     { title: 'IFoA volunteer', detail: 'Health and Care Lifelong Learning Committee' },
   ],
 

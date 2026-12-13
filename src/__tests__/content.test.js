@@ -65,6 +65,7 @@ describe('site content rules', () => {
   });
 });
 
-test('every logo links to its official site', () => {
-  site.logos.forEach((l) => expect(l.href).toMatch(/^https:\/\//));
+test('every logo jumps to its own entry on the page', () => {
+  const anchors = [...site.experience, ...site.qualifications].map((e) => e.anchor).filter(Boolean);
+  site.logos.forEach((l) => expect(anchors).toContain(l.href.slice(1)));
 });
