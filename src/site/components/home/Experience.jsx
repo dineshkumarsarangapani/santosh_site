@@ -4,6 +4,7 @@ import Section from './Section';
 import Icon from '../Icon';
 import { useInView, usePrefersReducedMotion } from '../../lib/motion';
 import { duration } from '../../lib/duration';
+import WithDistinction from '../Distinction';
 
 // One job on the timeline. Its eye opens when it scrolls into view.
 function Job({ e, i }) {
@@ -31,7 +32,7 @@ function Job({ e, i }) {
         <ul className={ladder ? 'roles ladder' : 'roles'} aria-label={`Roles at ${e.org}`}>
           {e.roles.map((r, n) => (
             <li key={r.title} style={{ '--step': e.roles.length - 1 - n }}>
-              {r.title}{r.period && <span className="period">{' · '}{r.period}</span>}
+              <WithDistinction text={r.title} />{r.period && <span className="period">{' · '}{r.period}</span>}
             </li>
           ))}
         </ul>

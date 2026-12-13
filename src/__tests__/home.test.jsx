@@ -6,11 +6,15 @@ import { site } from '../content/site';
 const renderHome = () => render(<MemoryRouter><HomePage /></MemoryRouter>);
 const follows = (a, b) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
 
+// The Distinction badge drops the brackets, dash or comma around the word.
+const words = (t) => t.replace(/[(),—]/g, ' ').replace(/\s+/g, ' ').trim();
+
 test('hero headline', () => {
   renderHome();
   expect(screen.getByRole('heading', { level: 1, name: 'Dr Santosh Kumar Sarangapani' })).toBeInTheDocument();
   expect(screen.getByText('Business-led Actuarial Professional')).toBeInTheDocument();
-  expect(screen.getByText(site.profile.subtitle)).toBeInTheDocument();
+  expect(words(document.querySelector('.hero-subtitle').textContent)).toBe(words(site.profile.subtitle));
+  expect(document.querySelector('.hero-subtitle .distinction')).not.toBeNull();
   expect(screen.getByText(site.profile.statement)).toBeInTheDocument();
 });
 
@@ -34,7 +38,8 @@ test('placeholder text is marked so it cannot be missed', () => {
 test('credentials line', () => {
   renderHome();
   const strip = screen.getByRole('list', { name: 'Credentials' });
-  site.credentials.forEach((c) => expect(within(strip).getByText(c)).toBeInTheDocument());
+  const items = within(strip).getAllByRole('listitem').map((li) => words(li.textContent));
+  site.credentials.forEach((c) => expect(items.some((t) => t.includes(words(c)))).toBe(true));
 });
 
 test('track record comes straight after the hero, with every figure readable as text', () => {

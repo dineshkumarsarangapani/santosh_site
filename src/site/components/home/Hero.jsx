@@ -7,6 +7,7 @@ import PhotoStack from '../visuals/PhotoStack';
 import CountUp from '../visuals/CountUp';
 import HeroScene from '../visuals/HeroScene';
 import Icon from '../Icon';
+import WithDistinction from '../Distinction';
 
 export default function Hero() {
   const { profile, credentials, tiles, contact, photos } = site;
@@ -20,7 +21,7 @@ export default function Hero() {
           <p className="eyebrow">{profile.focus.join(' · ')}</p>
           <h1 id="hero-name">{profile.name}</h1>
           <p className="hero-title">{profile.title}</p>
-          <p className="hero-subtitle">{profile.subtitle}</p>
+          <p className="hero-subtitle"><WithDistinction text={profile.subtitle} /></p>
           <p className="hero-statement">{profile.statement}</p>
 
           <dl className="hero-facts">
@@ -44,7 +45,7 @@ export default function Hero() {
       </div>
       <div className="container">
         <ul className="cred-strip" aria-label="Credentials">
-          {credentials.map((c) => <li key={c}><CountUp text={c} /></li>)}
+          {credentials.map((c) => <li key={c}>{/Distinction/.test(c) ? <WithDistinction text={c} /> : <CountUp text={c} />}</li>)}
         </ul>
         <ul className="tiles" aria-label="What I bring">
           {tiles.map((t) => (

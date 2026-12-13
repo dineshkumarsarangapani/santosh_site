@@ -244,6 +244,25 @@
 .project dd { margin: 2px 0 0; font-size: .95rem; }
 .project dd.result { color: var(--red-dark); font-weight: 700; }
 
+/* ---------- Distinction: a gold award badge ---------- */
+.distinction { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: .12em .62em .12em .32em; border-radius: 999px; background: linear-gradient(135deg, #F3D57A, var(--gold) 45%, #B8871A); color: var(--navy); font-family: var(--font-sans); font-size: .82em; font-weight: 800; letter-spacing: .02em; line-height: 1.5; vertical-align: .08em; white-space: nowrap; box-shadow: 0 0 0 1px rgba(168,127,18,.55), 0 2px 6px rgba(168,127,18,.35); overflow: visible; isolation: isolate; }
+.distinction::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%) no-repeat; background-size: 250% 100%; background-position: 150% 0; z-index: -1; mix-blend-mode: soft-light; }
+.is-seen.distinction::before { animation: shine 4.5s ease-in-out 1s infinite; }
+.distinction-medal { width: 1.15em; height: 1.15em; flex: none; }
+.distinction-medal .ribbon { fill: var(--red); }
+.distinction-medal .disc { fill: #FFF4D0; stroke: var(--navy); stroke-width: 1.4; }
+.distinction-medal .star { fill: var(--red); }
+.confetti { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.confetti i { position: absolute; width: 6px; height: 6px; border-radius: 1px; background: var(--gold); opacity: 0; }
+.confetti i:nth-child(3n) { background: var(--red); }
+.confetti i:nth-child(3n+1) { background: var(--navy); width: 4px; height: 8px; }
+.is-seen .confetti i, .distinction:hover .confetti i { animation: pop 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--n) * 15ms); }
+.distinction:hover .confetti i { animation-name: pop2; }
+@keyframes shine { 0%, 70% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+@keyframes pop { 0% { opacity: 1; transform: rotate(var(--a)) translateX(4px) rotate(0); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(46px) rotate(220deg); } }
+@keyframes pop2 { 0% { opacity: 1; transform: rotate(var(--a)) translateX(4px) rotate(0); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(46px) rotate(220deg); } }
+.hero .distinction, .cred-strip .distinction { box-shadow: 0 0 0 1px rgba(243,213,122,.6), 0 0 14px rgba(217,166,46,.35); }
+
 /* ---------- Timeline ---------- */
 .timeline { --p: 0; position: relative; list-style: none; padding: 0; margin: 0; }
 /* The line: a navy track, and a red fill that grows as you scroll down it */
@@ -485,7 +504,7 @@ html:not(.js) .timeline::after { transform: none; }
   .scene tr { opacity: 1; }
   .dist-curve { stroke-dashoffset: 0; }
   .stack-card, .bar-fill, .red-arrow, .ring-seg, .chart-badge, .chart, .card { transition: none; }
-  .ring-todo, .tl-eye { animation: none !important; }
+  .ring-todo, .tl-eye, .distinction::before, .confetti i { animation: none !important; }
   .tl-eye, .job, .job-logo { transition: none; }
   .timeline-item:hover .job { transform: none; }
   .eye, .eye-spin, .sky-track { animation: none; }
