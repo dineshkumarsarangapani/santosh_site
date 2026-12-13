@@ -140,7 +140,7 @@
 .logos a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 /* The entry a logo points to flashes gold when you land on it */
 .timeline-item, .quals li { scroll-margin-top: 110px; }
-.timeline-item:target, .quals li:target { animation: landed 2.6s ease-out; border-radius: 10px; }
+.timeline-item:target .job, .quals li:target { animation: landed 2.6s ease-out; border-radius: 10px; }
 @keyframes landed { 0%, 35% { background-color: rgba(217,166,46,.16); box-shadow: 0 0 0 14px rgba(217,166,46,.16); } 100% { background-color: transparent; box-shadow: 0 0 0 14px transparent; } }
 @media (prefers-reduced-motion: reduce) { .logos a:hover img, .logos a:focus-visible img { transform: none; } }
 
@@ -243,16 +243,42 @@ html:not(.js) .red-cut, html:not(.js) .red-arrow { opacity: 1; }
 .project dd.result { color: var(--red-dark); font-weight: 700; }
 
 /* ---------- Timeline ---------- */
-.timeline { list-style: none; padding: 0; margin: 0; border-left: 4px solid var(--navy); }
-.timeline-item { position: relative; padding: 0 0 36px 28px; }
-/* Each timeline dot is a little eye that watches the mouse */
-.tl-eye { position: absolute; left: -15px; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--red); display: grid; place-items: center; }
-.tl-eye .pupil { width: 10px; height: 10px; border-radius: 50%; background: var(--navy); box-shadow: inset -2px -2px 0 var(--gold); transform: translate(calc(var(--lx, 0) * 4px), calc(var(--ly, 0) * 4px)); }
-.timeline-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
-.timeline-head h3 { margin: 0; }
+.timeline { --p: 0; position: relative; list-style: none; padding: 0; margin: 0; }
+/* The line: a navy track, and a red fill that grows as you scroll down it */
+.timeline::before, .timeline::after { content: ''; position: absolute; left: 0; top: 8px; bottom: 30px; width: 4px; border-radius: 4px; background: var(--navy); }
+.timeline::after { background: linear-gradient(var(--red), var(--gold)); transform-origin: top; transform: scaleY(var(--p)); }
+html:not(.js) .timeline::after { transform: none; }
+.timeline-item { position: relative; padding: 0 0 26px 36px; }
+.job { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.timeline-item:hover .job { transform: translateX(6px); box-shadow: 0 14px 30px rgba(11,31,58,.12); }
+/* Each timeline dot is an eye that watches the mouse, blinks now and then,
+   opens when it scrolls into view and widens when you hover its job. */
+.tl-eye { position: absolute; z-index: 1; left: -16px; top: 18px; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 4px solid var(--navy); display: grid; place-items: center; box-shadow: 0 0 0 5px var(--bg-alt); transform: scaleY(.12); transition: transform .5s cubic-bezier(.3,1.6,.5,1), border-color .3s; }
+.is-seen .tl-eye, html:not(.js) .tl-eye { transform: scaleY(1); animation: tlBlink 7s infinite; animation-delay: calc(2s + var(--i) * 1.3s); }
+.tl-eye .pupil { position: relative; width: 14px; height: 14px; border-radius: 50%; background: var(--navy); box-shadow: inset -3px -3px 0 var(--red); transform: translate(calc(var(--lx, 0) * 6px), calc(var(--ly, 0) * 6px)); transition: width .25s, height .25s; }
+.tl-eye .pupil::after { content: ''; position: absolute; top: 2px; left: 3px; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.timeline-item:hover .tl-eye { border-color: var(--red); animation: none; transform: scale(1.15); }
+.timeline-item:hover .tl-eye .pupil { width: 18px; height: 18px; }
+@keyframes tlBlink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.timeline-head { display: flex; align-items: center; gap: 14px; }
+.job-logo { flex: none; width: 104px; height: 56px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; padding: 6px; color: var(--navy); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.job-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.job-logo .icon { width: 28px; height: 28px; }
+.timeline-item:hover .job-logo { transform: rotate(-6deg) scale(1.08); }
+.job-name { display: flex; flex: 1; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.job-name h3 { margin: 0; }
 .period { color: var(--muted); font-size: .9rem; font-weight: 400; }
-.roles { list-style: none; padding: 0; margin: 6px 0 10px; font-weight: 600; color: var(--navy); }
+.job-length { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--navy); color: #fff; font-size: .74rem; font-weight: 700; }
+.job-climb { display: inline-block; margin: 12px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--gold); color: var(--navy); font-size: .82rem; font-weight: 800; }
+.roles { list-style: none; padding: 0; margin: 12px 0 10px; font-weight: 600; color: var(--navy); }
 .roles li { padding: 2px 0; }
+/* A promotion ladder: each role a step up from the one below it */
+.ladder { display: grid; gap: 6px; }
+.ladder li { position: relative; margin-left: calc(var(--step) * 22px); padding: 7px 12px 7px 14px; border-left: 4px solid var(--red); background: var(--bg-alt); border-radius: 0 8px 8px 0; }
+.ladder li:nth-child(even) { border-left-color: var(--gold-dark); }
+.ladder li:first-child { background: var(--navy); color: #fff; }
+.ladder li:first-child .period { color: #C3CEDF; }
+@media (max-width: 520px) { .ladder li { margin-left: calc(var(--step) * 8px); } .timeline-item { padding-left: 28px; } .job { padding: 16px; } .job-logo { width: 72px; height: 44px; } }
 .bullets li { margin-bottom: 4px; }
 .bullets li::marker { color: var(--red); }
 
@@ -457,7 +483,9 @@ html:not(.js) .red-cut, html:not(.js) .red-arrow { opacity: 1; }
   .scene tr { opacity: 1; }
   .dist-curve { stroke-dashoffset: 0; }
   .stack-card, .bar-fill, .red-after, .red-cut, .red-arrow, .ring-seg, .chart-badge, .chart, .card { transition: none; }
-  .ring-todo { animation: none !important; }
+  .ring-todo, .tl-eye { animation: none !important; }
+  .tl-eye, .job, .job-logo { transition: none; }
+  .timeline-item:hover .job { transform: none; }
   .eye, .eye-spin, .sky-track { animation: none; }
 }
 

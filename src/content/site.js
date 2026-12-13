@@ -181,6 +181,7 @@ export const site = {
   experience: [
     {
       anchor: 'work-bayes',
+      logo: '/bayes-logo.svg',
       org: 'Bayes Business School, London',
       period: '2025 – 2026',
       roles: [{ title: 'Full-time MSc Actuarial Management (Distinction)' }],
@@ -188,6 +189,7 @@ export const site = {
     },
     {
       anchor: 'work-chola',
+      logo: '/chola_ms.webp',
       org: 'Cholamandalam MS General Insurance',
       period: 'Mar 2023 – Aug 2025',
       roles: [{ title: 'National Head – Investigation & Fraud Mitigation (Health, Accident & Travel)' }],
@@ -203,8 +205,10 @@ export const site = {
     },
     {
       anchor: 'work-star-health',
+      logo: '/star_health_new_logo_4a65bab316.svg',
       org: 'Star Health and Allied Insurance',
       period: 'Sep 2018 – Feb 2023',
+      climb: 'Trainee to Division Head in under 4 years',
       roles: [
         { title: 'Division Head, Pricing (Assistant General Manager), team of 25 across India, budget of about £1.8M (₹200 million)', period: 'Jun 2022 – Feb 2023' },
         { title: 'Deputy Head of Department, team of 8 across India', period: 'Oct 2020 – Jun 2022' },
@@ -220,6 +224,7 @@ export const site = {
     },
     {
       anchor: 'work-vidal',
+      logo: '/vidal_health.png',
       org: 'Vidal Health TPA',
       period: 'Sep 2017 – Aug 2018',
       roles: [{ title: 'Senior Medical Advisor' }],
