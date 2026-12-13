@@ -11,6 +11,13 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
 
+# Keep the CV PDF (which carries a phone number) out of search results.
+# The /cv page carries the same facts for search engines, without the number.
+[[headers]]
+  for = "/cv/*.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Ping Bing via IndexNow after each production build.
 [[plugins]]
   package = "/netlify/plugins/indexnow"

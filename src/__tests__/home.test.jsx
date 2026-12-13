@@ -10,7 +10,7 @@ test('hero headline', () => {
   renderHome();
   expect(screen.getByRole('heading', { level: 1, name: 'Dr Santosh Kumar Sarangapani' })).toBeInTheDocument();
   expect(screen.getByText('Business-led Actuarial Professional')).toBeInTheDocument();
-  expect(screen.getByText('Health & Life Insurance Strategist · Clinician')).toBeInTheDocument();
+  expect(screen.getByText(site.profile.subtitle)).toBeInTheDocument();
   expect(screen.getByText(site.profile.statement)).toBeInTheDocument();
 });
 
@@ -46,7 +46,7 @@ test('four proof numbers come straight after the hero, as plain text', () => {
 
 test('sections appear in the order a recruiter reads', () => {
   renderHome();
-  const ids = ['proof', 'looking-for', 'results', 'career', 'skills', 'qualifications', 'references', 'about', 'contact'];
+  const ids = ['proof', 'looking-for', 'results', 'career', 'skills', 'uk', 'qualifications', 'references', 'about', 'contact'];
   const els = ids.map((id) => document.getElementById(id));
   els.forEach((el, i) => expect(el, ids[i]).not.toBeNull());
   for (let i = 1; i < els.length; i += 1) expect(follows(els[i - 1], els[i]), `${ids[i - 1]} before ${ids[i]}`).toBe(true);
@@ -58,21 +58,21 @@ test('target roles are listed', () => {
   expect(within(list).getAllByRole('listitem')).toHaveLength(site.lookingFor.roles.length);
 });
 
-test('five projects, career first, crediting Vitraya and BCG', () => {
+test('five projects, pricing first, crediting Vitraya and BCG', () => {
   renderHome();
   const section = document.getElementById('results');
   const articles = within(section).getAllByRole('article');
   expect(articles).toHaveLength(5);
-  expect(within(articles[0]).getByText('Fraud predictive modelling')).toBeInTheDocument();
-  expect(within(section).getByText(/Vitraya Technologies/)).toBeInTheDocument();
-  expect(within(section).getByText(/BCG/)).toBeInTheDocument();
+  expect(within(articles[0]).getByText('Provider pricing')).toBeInTheDocument();
+  expect(within(section).getAllByText(/Vitraya Technologies/).length).toBeGreaterThan(0);
+  expect(within(section).getAllByText(/BCG/).length).toBeGreaterThan(0);
 });
 
-test('what I bring shows the four strengths', () => {
+test('what I bring shows the five strengths', () => {
   renderHome();
   const tiles = screen.getByRole('list', { name: 'What I bring' });
   const titles = within(tiles).getAllByRole('heading').map((h) => h.textContent);
-  expect(titles).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership']);
+  expect(titles).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership', 'UK market']);
 });
 
 test('two references each with a reference letter PDF', () => {
@@ -86,7 +86,8 @@ test('two references each with a reference letter PDF', () => {
 test('about covers the clinical background', () => {
   renderHome();
   const about = document.getElementById('about');
-  expect(within(about).getByText('Working towards UK GDC registration as a dentist')).toBeInTheDocument();
+  expect(within(about).getByText('Bachelor of Dental Surgery (BDS)')).toBeInTheDocument();
+  expect(within(about).queryByText(/GDC registration/)).toBeNull();
   expect(within(about).getByRole('img')).toHaveAttribute('alt', site.about.photo.alt);
 });
 

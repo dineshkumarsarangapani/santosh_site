@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { site } from '../../content/site';
 import Text from '../components/Text';
@@ -5,6 +6,12 @@ import Text from '../components/Text';
 // A plain, printable CV built from the same facts as the home page.
 export default function CvPage() {
   const { profile, contact, experience, qualifications, tiles, projects, proof } = site;
+  // The phone number is passed in only when scripts/cv-pdf.mjs prints the PDF,
+  // so it never appears in the site's HTML.
+  const [phone, setPhone] = useState('');
+  useEffect(() => {
+    setPhone(new URLSearchParams(window.location.search).get('phone') || '');
+  }, []);
   return (
     <article className="cv container narrow">
       <div className="cv-actions no-print">
@@ -24,6 +31,7 @@ export default function CvPage() {
         </div>
         <ul className="cv-contact" aria-label="Contact details">
           <li>{profile.location}</li>
+          {phone && <li><a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a></li>}
           <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
           <li><a href={contact.linkedin}>{contact.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></li>
           <li><a href={site.url}>{site.url.replace(/^https?:\/\//, '')}</a></li>

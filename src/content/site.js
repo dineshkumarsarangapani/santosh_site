@@ -12,42 +12,39 @@ export const site = {
     name: 'Dr Santosh Kumar Sarangapani',
     alternateNames: ['Santosh Kumar Sarangapani', 'Dr Santosh Kumar S', 'Santosh Kumar S', 'Sandy'],
     title: 'Business-led Actuarial Professional',
-    subtitle: 'Health & Life Insurance Strategist · Clinician',
+    subtitle: 'Dentist (BDS) · MSc Actuarial Management, Distinction · 11 of 13 IFoA exams',
     statement:
-      'Seven years in health insurance, from trainee to national head of fraud. I bring operational leadership, clinical training and actuarial methods to cutting claim costs.',
+      'Eight years in health insurance: head of a pricing division, then national head of fraud. I bring actuarial methods, clinical training and operational leadership to pricing and claim-cost decisions.',
     // Summary paragraph at the top of the CV.
     cvSummary:
-      'Seven years in health insurance, rising from trainee to National Head of Investigation and Fraud Mitigation. I came to actuarial work from the inside: underwriting, claims, provider pricing and fraud, with a clinical background as a dentist. I combine that operational and clinical view with actuarial methods to turn models into decisions that cut claim costs.',
+      'Eight years in health insurance, rising from trainee to head of a 25-person pricing division at Star Health, then National Head of Investigation and Fraud Mitigation at Cholamandalam MS. I came to actuarial work from the inside: underwriting, claims, provider pricing and fraud, with a clinical background as a dentist. I combine that operational and clinical view with actuarial methods to turn models into decisions that cut claim costs.',
     pitch:
       'I came to actuarial work from the inside of health insurance: underwriting, claims, provider pricing and fraud. I bring the business, clinical and leadership view that turns models into decisions.',
     photo: { src: '/photos/blazer.jpg', alt: 'Dr Santosh Kumar Sarangapani in a grey blazer', width: 640, height: 800 },
     location: 'London, United Kingdom',
     // Shown under the label "Work status". Run `npm run cv:pdf` after changing it.
     rightToWork: 'Graduate visa, valid until December 2028',
-    focus: ['Counter fraud', 'Claims analytics', 'Pricing', 'Medical underwriting'],
+    focus: ['Pricing', 'Medical underwriting', 'Counter fraud', 'Claims analytics'],
   },
 
   // The four numbers under the header. Figures match `impact` below.
   proof: [
-    { value: '£12.2M', label: 'fraud savings in one year', detail: 'FY24-25, Cholamandalam MS, with BCG' },
-    { value: '28%', label: 'fewer fraudulent claims', detail: 'AI-driven fraud detection' },
-    { value: '190 ms', label: 'claim approval, down from 4 hours', detail: 'Star Health, with Vitraya, at 99.2% accuracy' },
-    { value: '11 of 13', label: 'IFoA actuarial exams passed', detail: 'Remaining: CM2 and CB3' },
+    { value: '£12.2M', label: 'fraud savings in one year', detail: '₹114 crore, FY24-25, Cholamandalam MS, with BCG' },
+    { value: '28%', label: 'fewer fraudulent claims', detail: 'FY24-25 against the year before' },
+    { value: '190 ms', label: 'claim approval, down from 4 hours', detail: 'Star Health with Vitraya: 16% of claims approved automatically, 99.2% matching a human reviewer' },
+    { value: '11 of 13', label: 'IFoA actuarial exams passed', detail: 'CM2 and CB3 in April 2027' },
   ],
 
   lookingFor: {
     roles: [
-      'Counter Fraud Manager',
-      'Claims Analytics Manager',
       'Pricing Manager – Health Insurance',
       'Medical Underwriting Manager',
-      'Provider Network Manager',
-      'Senior Pricing or Actuarial Analyst (Health / PMI)',
+      'Actuarial Analyst (Health / PMI)',
     ],
     where: 'London, hybrid or on-site',
-    sectors: 'Health and protection insurers, PMI providers, TPAs and insurance consultancies',
-    // Ask Santosh, e.g. 'Available now' or 'One month's notice'. Leave null to hide the line.
-    availability: null,
+    sectors: 'Health and PMI insurers, life and protection insurers, TPAs and MGAs, brokers, reinsurers and actuarial research organisations',
+    // Leave null to hide the line.
+    availability: "Two weeks' notice",
   },
 
   about: {
@@ -56,26 +53,26 @@ export const site = {
       'Most of the decisions I made were really pricing decisions, so I came to London to learn the actuarial side properly. I finished an MSc in Actuarial Management at Bayes Business School with Distinction, and I have passed 11 of the 13 IFoA exams.',
       'My clinical training is why I read claims, medical evidence and provider behaviour differently. I now want to bring all three views, clinical, operational and actuarial, to a UK insurer.',
     ],
-    // Ask Santosh for one line about life outside work. Leave null to hide it.
-    outsideWork: null,
+    // One line about life outside work. Leave null to hide it.
+    outsideWork: 'Outside work I enjoy cooking, sightseeing, long walks and watching films.',
     photo: { src: '/photos/bayes.jpg', alt: 'Santosh at Bayes Business School, London', width: 640, height: 800 },
   },
 
   credentials: [
     '11 of 13 IFoA exams',
     'MSc Actuarial Management (Distinction)',
-    '7 yrs health & accident insurance',
+    '8 yrs health & accident insurance',
     'Led national teams',
   ],
 
   tiles: [
     {
       title: 'Technical',
-      items: ['IFoA 11/13 · MSc Distinction', 'R, Python, SQL, Excel', 'GLMs, GBMs, GAMs'],
+      items: ['IFoA 11/13 · MSc Distinction', 'R, Python, SQL, Excel modelling', 'Power BI and Tableau', 'GLMs, GBMs, GAMs'],
     },
     {
       title: 'Commercial',
-      items: ['Product and pricing strategy', 'Loss-ratio monitoring by channel', 'Demand-gap analysis'],
+      items: ['Product and pricing strategy', 'Loss ratio and claims leakage', 'Provider and hospital network management', 'Demand-gap analysis'],
     },
     {
       title: 'Clinical',
@@ -83,7 +80,11 @@ export const site = {
     },
     {
       title: 'Leadership',
-      items: ['National Head of Investigations', 'Worked with police, courts and senior management', 'Rose from trainee to Division Head'],
+      items: ['National Head of Investigations', 'Special investigations unit (SIU) work with police and courts', 'Rose from trainee to Division Head'],
+    },
+    {
+      title: 'UK market',
+      items: ['Private medical insurance (PMI)', 'FCA Consumer Duty', 'UK GDPR', 'Insurance Fraud Bureau'],
     },
   ],
 
@@ -97,8 +98,17 @@ export const site = {
     { src: '/james-lind-institute-logo.png', alt: 'James Lind Institute' },
   ],
 
-  // Career results first (manager roles), then UK study projects.
+  // Career results first, pricing leading, then UK study projects.
   projects: [
+    {
+      id: 'provider-pricing',
+      group: 'career',
+      title: 'Provider pricing',
+      org: 'Star Health and Allied Insurance',
+      problem: 'Hospital and lab tariffs varied widely, causing disputes and high claim costs.',
+      did: 'Designed a data-driven pricing strategy for hospitals and labs that balanced fair pay with cost control.',
+      result: '40% fewer payment disputes and at least 14% lower claim severity.',
+    },
     {
       id: 'fraud',
       group: 'career',
@@ -106,8 +116,8 @@ export const site = {
       org: 'Cholamandalam MS General Insurance',
       partner: 'BCG',
       problem: 'Fraudulent health, accident and travel claims were driving up loss ratios.',
-      did: 'Led the build and rollout of an AI-driven fraud detection model using claim patterns and provider behaviour.',
-      result: '28% fewer fraudulent claims; savings of about £9.6M (FY23-24) and £12.2M (FY24-25).',
+      did: 'Set the fraud strategy. BCG built a predictive model from claim patterns and provider behaviour; I analysed its parameters, validated it and signed it off.',
+      result: '28% fewer fraudulent claims than the year before; savings of about £9.6M (FY23-24) and £12.2M (₹114 crore, FY24-25).',
     },
     {
       id: 'auto-adjudication',
@@ -117,16 +127,7 @@ export const site = {
       partner: 'Vitraya Technologies',
       problem: 'Manual claim approval took hours and slowed patients and hospitals.',
       did: 'Designed and rolled out an automated claims approval workflow with standard adjudication rules.',
-      result: 'Turnaround cut from 4 hours to 190 ms, at 99.2% accuracy.',
-    },
-    {
-      id: 'provider-pricing',
-      group: 'career',
-      title: 'Provider pricing',
-      org: 'Star Health and Allied Insurance',
-      problem: 'Hospital and lab tariffs varied widely, causing disputes and high claim costs.',
-      did: 'Designed a data-driven pricing strategy for hospitals and labs that balanced fair pay with cost control.',
-      result: '40% fewer payment disputes and at least 14% lower claim severity.',
+      result: '16% of claims now approved automatically (straight-through processing), with decision time cut from 4 hours to 190 ms. 99.2% of automatic decisions matched a human reviewer.',
     },
     {
       id: 'gad',
@@ -153,7 +154,7 @@ export const site = {
       { label: 'FY23-24', value: 9.6 },
       { label: 'FY24-25', value: 12.2 },
     ],
-    turnaround: { before: '4 hours', after: '190 ms', factor: '~75,000×' },
+    turnaround: { before: '4 hours', after: '190 ms' },
     disputes: 40,
     severity: 14,
     ifoa: { done: 11, total: 13 },
@@ -161,27 +162,35 @@ export const site = {
 
   experience: [
     {
+      org: 'Bayes Business School, London',
+      period: '2025 – 2026',
+      roles: [{ title: 'Full-time MSc Actuarial Management (Distinction)' }],
+      bullets: ["Research project on healthy life expectancy, sponsored by the Government Actuary's Department."],
+    },
+    {
       org: 'Cholamandalam MS General Insurance',
       period: 'Mar 2023 – Aug 2025',
       roles: [{ title: 'National Head – Investigation & Fraud Mitigation (Health, Accident & Travel)' }],
       bullets: [
-        'AI-driven fraud detection with BCG: 28% fewer fraudulent claims, ~£12.2M saved in FY24-25.',
-        'Led a field investigation team working with police, lawyers, courts and forensic experts on deterrence action.',
+        'Led 5 regional fraud managers covering every Indian state, about 10,000 claims a year, coordinating internal analysts and outsourced investigation teams.',
+        'Set the fraud strategy, and validated and signed off a predictive model built by BCG: 28% fewer fraudulent claims than the year before, about £12.2M (₹114 crore) saved in FY24-25.',
+        'Directed field investigations with police, lawyers, courts and forensic experts on deterrence action.',
         'Built a company-wide fraud prevention strategy using predictive analytics: 40% faster fraud identification.',
         'Reported national fraud trends and insights to C-suite to shape underwriting and product decisions.',
+        'Left in August 2025 to study full time in London.',
       ],
     },
     {
       org: 'Star Health and Allied Insurance',
       period: 'Sep 2018 – Feb 2023',
       roles: [
-        { title: 'Division Head (Assistant General Manager)', period: 'Jun 2022 – Feb 2023' },
-        { title: 'Deputy Head of Department', period: 'Oct 2020 – Jun 2022' },
-        { title: 'Manager', period: 'Apr 2019 – Sep 2020' },
+        { title: 'Division Head, Pricing (Assistant General Manager), team of 25 across India', period: 'Jun 2022 – Feb 2023' },
+        { title: 'Deputy Head of Department, team of 8 across India', period: 'Oct 2020 – Jun 2022' },
+        { title: 'Manager, team of 2, southern India', period: 'Apr 2019 – Sep 2020' },
         { title: 'Trainee – Medical Underwriting & Claims', period: 'Sep 2018 – Feb 2019' },
       ],
       bullets: [
-        'Claims auto-adjudication with Vitraya Technologies: 4 hours to 190 ms at 99.2% accuracy.',
+        'Claims auto-adjudication with Vitraya Technologies: 16% of claims approved automatically, decision time from 4 hours to 190 ms, 99.2% matching a human reviewer.',
         'Hospital and lab pricing strategy: 40% fewer payment disputes, at least 14% lower claim severity.',
         'Monitored loss ratio by agent, broker and location against targets and reported gaps to top management.',
         'Medical underwriting: assessed proposals, requested tests and advised products from lab findings; recommended new products from demand-gap analysis.',
@@ -197,7 +206,7 @@ export const site = {
       ],
     },
     {
-      org: 'Dental practice, Chennai',
+      org: 'Mother Dental Care, Chennai',
       period: 'Nov 2013 – Aug 2017',
       roles: [{ title: 'Assistant Dental Surgeon' }],
       bullets: ['Diagnosis, treatment planning and patient care across general dentistry.'],
@@ -206,11 +215,12 @@ export const site = {
 
   qualifications: [
     { title: 'MSc Actuarial Management — Distinction', detail: 'Bayes Business School, City St George’s, University of London (2026)' },
-    { title: 'IFoA: 11 of 13 exams', detail: 'Remaining: CM2 and CB3' },
+    { title: 'IFoA: 11 of 13 exams', detail: 'CM2 and CB3 in April 2027' },
+    { title: 'Institute of Actuaries of India', detail: 'CB3 passed' },
     { title: 'MBA, Health Care Management', detail: 'BITS Pilani' },
     { title: 'Bachelor of Dental Surgery (BDS)', detail: 'Tamil Nadu Government Dental College and Hospital' },
     { title: 'Fellowship, Insurance Institute of India', detail: 'Health and general insurance' },
-    { title: 'CII certificates', detail: 'W01, IF7, I11' },
+    { title: 'Chartered Insurance Institute (CII) units', detail: 'Healthcare Insurance Products (IF7), Award in General Insurance (W01), Introduction to Risk Management (I11)' },
     { title: 'PG Diploma, Clinical Research & Pharmacovigilance', detail: 'James Lind Institute' },
     { title: 'IFoA volunteer', detail: 'Health and Care Lifelong Learning Committee' },
   ],
@@ -238,10 +248,18 @@ export const site = {
     heading: 'Clinical background',
     lines: [
       'Bachelor of Dental Surgery (BDS)',
-      'Working as an assistant to dentists and implantologists in the UK',
-      'Working towards UK GDC registration as a dentist',
+      'Four years in clinical practice in Chennai before moving into insurance',
     ],
     note: 'My clinical training is why I read claims, medical evidence and provider behaviour differently.',
+  },
+
+  // "Bringing it to the UK" section on the home page.
+  ukFit: {
+    title: 'Bringing it to the UK',
+    paragraphs: [
+      'Indian health insurers run cashless hospital networks with agreed tariffs. UK private medical insurers work in a similar way, with recognised provider networks and fee schedules. Pricing those networks, auditing them and finding provider fraud is the work I led at Star Health and Cholamandalam MS.',
+      "In the UK I would build pricing and fraud controls around fair customer outcomes under the FCA's Consumer Duty, work with industry intelligence through the Insurance Fraud Bureau, and handle health data under UK GDPR.",
+    ],
   },
 
   businessIdeas: [],
@@ -261,7 +279,7 @@ export const site = {
   seo: {
     title: 'Dr Santosh Kumar Sarangapani — Health Insurance Fraud, Claims & Pricing Leader, London',
     description:
-      'Business-led actuarial professional in London. Seven years in health insurance: national head of fraud, claims automation and provider pricing. MSc Actuarial Management (Distinction), 11 of 13 IFoA exams.',
+      'Business-led actuarial professional in London. Eight years in health insurance: national head of fraud, claims automation and provider pricing. MSc Actuarial Management (Distinction), 11 of 13 IFoA exams.',
     image: '/og-image.jpg',
     // Paste the codes from Google Search Console and Bing Webmaster Tools (HTML tag method).
     verification: { google: null, bing: null },
@@ -274,6 +292,12 @@ export const site = {
       'Medical underwriting',
       'Provider network pricing',
       'Loss ratio monitoring',
+      'Claims leakage',
+      'Special investigations units (SIU)',
+      'FCA Consumer Duty',
+      'UK GDPR',
+      'Power BI',
+      'Tableau',
       'Actuarial analysis',
       'Generalised linear models (GLMs)',
       'Gradient boosting (GBMs)',

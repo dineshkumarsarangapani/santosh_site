@@ -22,24 +22,24 @@ describe('site content rules', () => {
   test('headline', () => {
     expect(site.profile.name).toBe('Dr Santosh Kumar Sarangapani');
     expect(site.profile.title).toBe('Business-led Actuarial Professional');
-    expect(site.profile.subtitle).toBe('Health & Life Insurance Strategist · Clinician');
+    expect(site.profile.subtitle).toBe('Dentist (BDS) · MSc Actuarial Management, Distinction · 11 of 13 IFoA exams');
   });
   test('credentials strip', () => {
     expect(site.credentials).toEqual([
       '11 of 13 IFoA exams',
       'MSc Actuarial Management (Distinction)',
-      '7 yrs health & accident insurance',
+      '8 yrs health & accident insurance',
       'Led national teams',
     ]);
   });
   test('tiles', () => {
-    expect(site.tiles.map((t) => t.title)).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership']);
+    expect(site.tiles.map((t) => t.title)).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership', 'UK market']);
     const tech = site.tiles[0].items.join(' | ');
     expect(tech).toContain('R, Python, SQL, Excel');
     expect(tech).toContain('GLMs, GBMs, GAMs');
   });
   test('projects', () => {
-    expect(site.projects.map((p) => p.id)).toEqual(['fraud', 'auto-adjudication', 'provider-pricing', 'gad', 'pmi']);
+    expect(site.projects.map((p) => p.id)).toEqual(['provider-pricing', 'fraud', 'auto-adjudication', 'gad', 'pmi']);
     expect(site.projects.map((p) => p.group)).toEqual(['career', 'career', 'career', 'study', 'study']);
     const byId = Object.fromEntries(site.projects.map((p) => [p.id, p]));
     expect(byId['auto-adjudication'].partner).toBe('Vitraya Technologies');

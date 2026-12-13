@@ -5,6 +5,7 @@ import LookingFor from '../components/home/LookingFor';
 import Projects from '../components/home/Projects';
 import Experience from '../components/home/Experience';
 import Skills from '../components/home/Skills';
+import UkFit from '../components/home/UkFit';
 import Qualifications from '../components/home/Qualifications';
 import Testimonials from '../components/home/Testimonials';
 import About from '../components/home/About';
@@ -21,6 +22,7 @@ export default function HomePage() {
       <Projects />
       <Experience />
       <Skills />
+      <UkFit />
       <Qualifications />
       <Testimonials />
       <About />
