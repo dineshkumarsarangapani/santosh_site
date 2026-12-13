@@ -123,8 +123,11 @@
 .logo-label { flex: none; font-family: var(--font-sans); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
 .logo-label::after { display: none; }
 .logos { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; }
-.logos img { height: 36px; width: auto; max-width: 140px; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .2s, opacity .2s; }
-.logos img:hover { filter: none; opacity: 1; }
+.logos a { display: block; border-radius: 6px; }
+.logos img { display: block; height: 36px; width: auto; max-width: 140px; object-fit: contain; filter: grayscale(1); opacity: .7; transition: filter .2s, opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+.logos a:hover img, .logos a:focus-visible img { filter: none; opacity: 1; transform: scale(1.35); }
+.logos a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .logos a:hover img, .logos a:focus-visible img { transform: none; } }
 
 /* ---------- Sections ---------- */
 .section { padding: 76px 0; background: #fff; }

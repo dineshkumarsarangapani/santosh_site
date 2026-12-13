@@ -101,13 +101,13 @@ export const site = {
   ],
 
   logos: [
-    { src: '/star_health_new_logo_4a65bab316.svg', alt: 'Star Health and Allied Insurance' },
-    { src: '/chola_ms.webp', alt: 'Cholamandalam MS General Insurance' },
-    { src: '/vidal_health.png', alt: 'Vidal Health TPA' },
-    { src: '/bayes-logo.svg', alt: 'Bayes Business School' },
-    { src: '/bits-pillani-2-1.webp', alt: 'BITS Pilani' },
-    { src: '/institute_of_actuaries_of_india.png', alt: 'Institute of Actuaries of India' },
-    { src: '/james-lind-institute-logo.png', alt: 'James Lind Institute' },
+    { src: '/star_health_new_logo_4a65bab316.svg', alt: 'Star Health and Allied Insurance', href: 'https://www.starhealth.in' },
+    { src: '/chola_ms.webp', alt: 'Cholamandalam MS General Insurance', href: 'https://www.cholainsurance.com' },
+    { src: '/vidal_health.png', alt: 'Vidal Health TPA', href: 'https://www.vidalhealth.com' },
+    { src: '/bayes-logo.svg', alt: 'Bayes Business School', href: 'https://www.bayes.citystgeorges.ac.uk' },
+    { src: '/bits-pillani-2-1.webp', alt: 'BITS Pilani', href: 'https://www.bits-pilani.ac.in' },
+    { src: '/institute_of_actuaries_of_india.png', alt: 'Institute of Actuaries of India', href: 'https://www.actuariesindia.org' },
+    { src: '/james-lind-institute-logo.png', alt: 'James Lind Institute', href: 'https://jliedu.ch' },
   ],
 
   // Career results first, pricing leading, then UK study projects.

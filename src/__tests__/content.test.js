@@ -64,3 +64,7 @@ describe('site content rules', () => {
     expect(site.contact.cvLine).toMatch(/CV/);
   });
 });
+
+test('every logo links to its official site', () => {
+  site.logos.forEach((l) => expect(l.href).toMatch(/^https:\/\//));
+});
