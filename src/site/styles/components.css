@@ -370,13 +370,29 @@
 .lost h1::after { display: none; }
 @keyframes eyeBlink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(.1); } }
 
-/* London skyline at the foot of "Bringing it to the UK" */
-.skyline { position: relative; height: 150px; margin: 36px -20px -76px; overflow: hidden; pointer-events: none; }
-.skyline svg { position: absolute; left: -40px; right: -40px; bottom: 0; width: calc(100% + 80px); height: 100%; }
-.sky-back { fill: rgba(255,255,255,.07); transform: translateX(calc(var(--lx, 0) * -14px)); transition: transform .5s; }
-.sky-front { fill: #060F1F; transform: translateX(calc(var(--lx, 0) * -32px)); transition: transform .5s; }
-.sky-front .eye-wheel { fill: none; stroke: #060F1F; stroke-width: 7; stroke-dasharray: 10 8; transform-box: fill-box; transform-origin: center; animation: wheel 60s linear infinite; }
-.sky-front .clock { fill: var(--gold); }
+/* UK skyline at the foot of "Bringing it to the UK": an endless loop.
+   Each track holds the same strip twice and moves by half its width.
+   The mouse adds a little parallax on top. */
+.skyline { position: relative; height: 150px; margin: 36px -20px -76px; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.sky-layer { position: absolute; left: -40px; bottom: 0; height: 100%; transition: transform .6s; }
+.sky-track { display: flex; height: 100%; width: max-content; animation: skyLoop 140s linear infinite; }
+.sky-strip { display: block; height: 100%; width: auto; aspect-ratio: 2400 / 160; flex: none; }
+.sky-back .sky-strip { aspect-ratio: 1200 / 160; }
+.sky-back { height: 80%; fill: rgba(255,255,255,.07); transform: translateX(calc(var(--lx, 0) * -14px)); }
+.sky-back .sky-track { animation-duration: 90s; }
+.sky-front { fill: #060F1F; transform: translateX(calc(var(--lx, 0) * -32px)); }
+.sky-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #060F1F; }
+.sky-front .gold { fill: var(--gold); }
+.sky-front .red { fill: var(--red); }
+.sky-front .window { fill: rgba(255,255,255,.55); }
+.sky-front .ring, .sky-front .spokes, .sky-front .cable { fill: none; stroke: #060F1F; }
+.sky-front .ring { stroke-width: 5; }
+.sky-front .spokes { stroke-width: 1.5; }
+.sky-front .cable { stroke-width: 3; }
+.sky-front .hands { fill: none; stroke: #060F1F; stroke-width: 2; }
+.eye-spin { transform-box: fill-box; transform-origin: center; animation: wheel 40s linear infinite; }
+@keyframes skyLoop { to { transform: translateX(-50%); } }
 @keyframes wheel { to { transform: rotate(360deg); } }
 
 /* Reading progress on blog posts */
@@ -389,7 +405,7 @@
   .scene tr { opacity: 1; }
   .dist-curve { stroke-dashoffset: 0; }
   .stack-card, .bar-fill, .gauge-fill, .ring-seg, .chart, .card { transition: none; }
-  .eye, .sky-front .eye-wheel { animation: none; }
+  .eye, .eye-spin, .sky-track { animation: none; }
 }
 
 /* ---------- Print ---------- */
