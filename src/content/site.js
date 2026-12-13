@@ -238,15 +238,15 @@ export const site = {
   ],
 
   qualifications: [
-    { anchor: 'study-bayes', title: 'MSc Actuarial Management — Distinction', detail: 'Bayes Business School, City St George’s, University of London (2026)' },
-    { title: 'IFoA: 11 of 13 exams', detail: 'CM2 and CB3 in April 2027' },
-    { anchor: 'study-iai', title: 'Institute of Actuaries of India', detail: 'CB3 passed' },
-    { anchor: 'study-bits', title: 'MBA, Health Care Management', detail: 'BITS Pilani' },
-    { title: 'Bachelor of Dental Surgery (BDS)', detail: 'Tamil Nadu Government Dental College and Hospital' },
-    { title: 'Fellowship, Insurance Institute of India', detail: 'Health and general insurance' },
-    { title: 'Chartered Insurance Institute (CII) units', detail: 'Healthcare Insurance Products (IF7), Award in General Insurance (W01), Introduction to Risk Management (I11)' },
-    { anchor: 'study-jli', title: 'PG Diploma, Clinical Research & Pharmacovigilance', detail: 'James Lind Institute' },
-    { title: 'IFoA volunteer', detail: 'Health and Care Lifelong Learning Committee' },
+    { anchor: 'study-bayes', icon: 'degree', title: 'MSc Actuarial Management — Distinction', detail: 'Bayes Business School, City St George’s, University of London (2026)' },
+    { icon: 'exams', title: 'IFoA: 11 of 13 exams', detail: 'CM2 and CB3 in April 2027' },
+    { anchor: 'study-iai', icon: 'exams', title: 'Institute of Actuaries of India', detail: 'CB3 passed' },
+    { anchor: 'study-bits', icon: 'mba', title: 'MBA, Health Care Management', detail: 'BITS Pilani' },
+    { icon: 'Clinical', title: 'Bachelor of Dental Surgery (BDS)', detail: 'Tamil Nadu Government Dental College and Hospital' },
+    { icon: 'award', title: 'Fellowship, Insurance Institute of India', detail: 'Health and general insurance' },
+    { icon: 'book', title: 'Chartered Insurance Institute (CII) units', detail: 'Healthcare Insurance Products (IF7), Award in General Insurance (W01), Introduction to Risk Management (I11)' },
+    { anchor: 'study-jli', icon: 'research', title: 'PG Diploma, Clinical Research & Pharmacovigilance', detail: 'James Lind Institute' },
+    { icon: 'volunteer', title: 'IFoA volunteer', detail: 'Health and Care Lifelong Learning Committee' },
   ],
 
   testimonials: [

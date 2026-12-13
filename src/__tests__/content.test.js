@@ -68,3 +68,7 @@ test('every logo jumps to its own entry on the page', () => {
   const anchors = [...site.experience, ...site.qualifications].map((e) => e.anchor).filter(Boolean);
   site.logos.forEach((l) => expect(anchors).toContain(l.href.slice(1)));
 });
+
+test('every qualification has an icon', () => {
+  site.qualifications.forEach((q) => expect(q.icon).toBeTruthy());
+});

@@ -94,7 +94,7 @@
 .tile:hover .tile-badge { transform: rotate(-10deg) scale(1.12); background: var(--red); color: #fff; }
 .tile:nth-child(even):hover .tile-badge { background: var(--gold); color: var(--navy); }
 .tile:hover .tile-tags li { transform: translateY(-3px); background: var(--navy); color: #fff; }
-@media (prefers-reduced-motion: reduce) { .tile-badge, .tile-tags li, .card-badge { transition: none; } .tile:hover .tile-badge, .tile:hover .tile-tags li, .project:hover .card-badge { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tile-badge, .tile-tags li, .card-badge, .qual-badge { transition: none; } .tile:hover .tile-badge, .tile:hover .tile-tags li, .project:hover .card-badge, .quals li:hover .qual-badge { transform: none; } }
 
 /* Coded background scene: flat panels, no glow */
 .scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .2; transform: translate(calc(var(--px) * -12px), calc(var(--py) * -12px)); }
@@ -252,8 +252,14 @@
 .quals { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .quals li { border-left: 5px solid var(--red); background: var(--bg-alt); padding: 14px 16px; border-radius: 0 var(--radius) var(--radius) 0; }
 .quals li:nth-child(even) { border-left-color: var(--gold-dark); }
+.quals li { display: flex; gap: 14px; align-items: flex-start; }
+.qual-badge { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; transition: transform .35s cubic-bezier(.3,1.6,.5,1), background-color .25s, color .25s; }
+.quals li:nth-child(even) .qual-badge { color: var(--gold); }
+.qual-badge .icon { width: 22px; height: 22px; }
+.quals li:hover .qual-badge { transform: rotate(-10deg) scale(1.1); background: var(--red); color: #fff; }
+.quals li:nth-child(even):hover .qual-badge { background: var(--gold); color: var(--navy); }
 .quals strong { display: block; color: var(--navy); }
-.quals span { color: var(--muted); font-size: .92rem; }
+.quals div > span { color: var(--muted); font-size: .92rem; }
 
 /* ---------- References ---------- */
 #references { background: var(--navy-2); }
