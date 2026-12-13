@@ -94,7 +94,7 @@
 .tile:hover .tile-badge { transform: rotate(-10deg) scale(1.12); background: var(--red); color: #fff; }
 .tile:nth-child(even):hover .tile-badge { background: var(--gold); color: var(--navy); }
 .tile:hover .tile-tags li { transform: translateY(-3px); background: var(--navy); color: #fff; }
-@media (prefers-reduced-motion: reduce) { .tile-badge, .tile-tags li, .card-badge, .qual-badge { transition: none; } .tile:hover .tile-badge, .tile:hover .tile-tags li, .project:hover .card-badge, .quals li:hover .qual-badge { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tile-badge, .tile-tags li, .card-badge, .qual-badge, .role-icon { transition: none; } .tile:hover .tile-badge, .tile:hover .tile-tags li, .project:hover .card-badge, .quals li:hover .qual-badge, .role-list li:hover .role-icon { transform: none; } }
 
 /* Coded background scene: flat panels, no glow */
 .scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .2; transform: translate(calc(var(--px) * -12px), calc(var(--py) * -12px)); }
@@ -214,7 +214,11 @@
 .looking-summary { font-size: 1.15rem; max-width: 60ch; margin: -12px 0 28px; color: var(--navy); }
 .role-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
 .role-list li { font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem; color: #fff; background: var(--navy); padding: 14px 18px; border-left: 6px solid var(--gold); border-radius: 6px; }
-.role-list li { font-size: 1.05rem; border-left-color: var(--red); }
+.role-list li { font-size: 1.05rem; border-left-color: var(--red); display: flex; align-items: center; gap: 12px; }
+.role-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--navy-3); color: var(--gold); transition: transform .35s cubic-bezier(.3,1.6,.5,1), background-color .25s, color .25s; }
+.role-icon .icon { width: 20px; height: 20px; }
+.role-list li:hover .role-icon { transform: rotate(-10deg) scale(1.12); background: var(--gold); color: var(--navy); }
+.fact-icon { width: 16px; height: 16px; margin-right: 7px; vertical-align: -3px; }
 @media (max-width: 520px) { .role-list { grid-template-columns: 1fr; } }
 
 /* ---------- Cards (projects, references) ---------- */
