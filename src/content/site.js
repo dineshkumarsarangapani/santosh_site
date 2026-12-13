@@ -185,7 +185,7 @@ export const site = {
       period: 'Mar 2023 – Aug 2025',
       roles: [{ title: 'National Head – Investigation & Fraud Mitigation (Health, Accident & Travel)' }],
       bullets: [
-        'Led 5 regional fraud managers covering every Indian state, about 10,000 claims a year and a budget of ₹50–60 million, coordinating internal analysts and outsourced investigation teams.',
+        'Led 5 regional fraud managers covering every Indian state, about 10,000 claims a year and a budget of about £0.5–0.6M (₹50–60 million), coordinating internal analysts and outsourced investigation teams.',
         'Set the fraud strategy, and validated and signed off a predictive model built by BCG: 28% fewer fraudulent claims than the year before, about £12.2M (₹114 crore) saved in FY24-25.',
         'Directed field investigations with police, lawyers, courts and forensic experts on deterrence action.',
         'Built a company-wide fraud prevention strategy using predictive analytics: 40% faster fraud identification.',
@@ -197,7 +197,7 @@ export const site = {
       org: 'Star Health and Allied Insurance',
       period: 'Sep 2018 – Feb 2023',
       roles: [
-        { title: 'Division Head, Pricing (Assistant General Manager), team of 25 across India, budget of ₹200 million', period: 'Jun 2022 – Feb 2023' },
+        { title: 'Division Head, Pricing (Assistant General Manager), team of 25 across India, budget of about £2.1M (₹200 million)', period: 'Jun 2022 – Feb 2023' },
         { title: 'Deputy Head of Department, team of 8 across India', period: 'Oct 2020 – Jun 2022' },
         { title: 'Manager, team of 2, southern India', period: 'Apr 2019 – Sep 2020' },
         { title: 'Trainee – Medical Underwriting & Claims', period: 'Sep 2018 – Feb 2019' },
