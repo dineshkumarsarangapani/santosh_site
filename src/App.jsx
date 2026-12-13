@@ -1,36 +1,13 @@
-import React from 'react';
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-} from 'react-router-dom';
-import { CssBaseline } from '@mui/material';
-import { ThemeProvider } from './contexts/ThemeContext';
-import Navbar from './components/Navbar';
-import HomePage from './pages/HomePage';
-import DentistryPage from './pages/DentistryPage';
-import BusinessPage from './pages/BusinessPage';
-import './App.css';
+import { BrowserRouter } from 'react-router-dom';
+import AppRoutes from './site/AppRoutes';
+import './site/styles/tokens.css';
+import './site/styles/base.css';
+import './site/styles/components.css';
 
-function App() {
+export default function App() {
   return (
-    <ThemeProvider>
-      <CssBaseline /> {/* Normalize CSS and apply baseline styles */}
-      <Router>
-        <div className="App">
-          <Navbar />
-          <main className="main-content">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/dentistry" element={<DentistryPage />} />
-              <Route path="/business" element={<BusinessPage />} />
-              {/* Add more routes as needed */}
-            </Routes>
-          </main>
-        </div>
-      </Router>
-    </ThemeProvider>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }
-
-export default App;

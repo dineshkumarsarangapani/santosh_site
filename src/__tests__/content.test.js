@@ -1,0 +1,66 @@
+import { site } from '../content/site';
+
+const { testimonials, ...rest } = site;
+const all = JSON.stringify(site);
+
+describe('site content rules', () => {
+  test('banned claims never appear', () => {
+    expect(all).not.toMatch(/3,?000/);
+    expect(all).not.toMatch(/10\+/);
+    expect(all).not.toMatch(/119 ?ms/i);
+    expect(all).not.toMatch(/trainee dental nurse/i);
+  });
+  test('PDFs only for reference letters and the CV', () => {
+    const { contact, ...others } = rest;
+    expect(JSON.stringify(others)).not.toMatch(/\.pdf/i);
+    expect(testimonials.every((t) => t.pdf.endsWith('.pdf'))).toBe(true);
+    if (contact.cvPdf) expect(contact.cvPdf).toMatch(/^\/cv\/.+\.pdf$/);
+  });
+  test('bare "Actuary" never used as a title', () => {
+    expect(all.replaceAll("Government Actuary's Department", '')).not.toMatch(/\bActuary\b/);
+  });
+  test('headline', () => {
+    expect(site.profile.name).toBe('Dr Santosh Kumar Sarangapani');
+    expect(site.profile.title).toBe('Business-led Actuarial Professional');
+    expect(site.profile.subtitle).toBe('Health & Life Insurance Strategist · Clinician');
+  });
+  test('credentials strip', () => {
+    expect(site.credentials).toEqual([
+      '11 of 13 IFoA exams',
+      'MSc Actuarial Management (Distinction)',
+      '7 yrs health & accident insurance',
+      'Led national teams',
+    ]);
+  });
+  test('tiles', () => {
+    expect(site.tiles.map((t) => t.title)).toEqual(['Technical', 'Commercial', 'Clinical', 'Leadership']);
+    const tech = site.tiles[0].items.join(' | ');
+    expect(tech).toContain('R, Python, SQL, Excel');
+    expect(tech).toContain('GLMs, GBMs, GAMs');
+  });
+  test('projects', () => {
+    expect(site.projects.map((p) => p.id)).toEqual(['fraud', 'auto-adjudication', 'provider-pricing', 'gad', 'pmi']);
+    expect(site.projects.map((p) => p.group)).toEqual(['career', 'career', 'career', 'study', 'study']);
+    const byId = Object.fromEntries(site.projects.map((p) => [p.id, p]));
+    expect(byId['auto-adjudication'].partner).toBe('Vitraya Technologies');
+    expect(byId['auto-adjudication'].result).toContain('190 ms');
+    expect(byId.fraud.partner).toBe('BCG');
+    const gad = byId.gad;
+    expect(`${gad.problem} ${gad.did} ${gad.result}`).not.toMatch(/\d/);
+  });
+  test('proof numbers match the agreed figures', () => {
+    expect(site.proof.map((p) => p.value)).toEqual(['£12.2M', '28%', '190 ms', '11 of 13']);
+    expect(site.impact.fraud.at(-1).value).toBe(12.2);
+    expect(site.impact.turnaround.after).toBe('190 ms');
+  });
+  test('right to work is always stated', () => {
+    expect(site.profile.rightToWork).toBeTruthy();
+  });
+  test('testimonials', () => {
+    expect(site.testimonials.map((t) => t.name)).toEqual(['Dr S. Guru Mageswaran', 'Dr U. Hari Hara Sudan']);
+  });
+  test('features and contact', () => {
+    expect(site.features.businessIdeas).toBe(false);
+    expect(site.contact.cvLine).toMatch(/CV/);
+  });
+});

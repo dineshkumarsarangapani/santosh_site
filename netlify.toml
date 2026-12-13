@@ -1,14 +1,16 @@
-# Netlify configuration file
+# Netlify build settings.
+# Every page is built as its own HTML file (see scripts/prerender.mjs), so no
+# catch-all redirect is needed. Unknown addresses get dist/404.html with a real
+# 404 status, which search engines prefer.
+[build]
+  command = "npm run build"
+  publish = "dist"
 
-# Redirect rule for Single Page Applications (SPA)
-# This ensures that all paths are redirected to index.html
-# so that client-side routing (like React Router) can handle them.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
 
-# Build settings (Optional - you might have configured these in the UI)
-# [build]
-#   command = "npm run build"  # Or "vite build"
-#   publish = "dist"           # Ensure this matches your Vite output directory 
+# Ping Bing via IndexNow after each production build.
+[[plugins]]
+  package = "/netlify/plugins/indexnow"

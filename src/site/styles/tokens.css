@@ -1,0 +1,17 @@
+:root {
+  --paper: #FAF8F4;
+  --paper-2: #F2EEE6;
+  --white: #FFFFFF;
+  --ink: #1C2330;
+  --navy: #14233C;
+  --muted: #5C6470;
+  --line: #E2DCD1;
+  --line-strong: #CFC7B8;
+  --accent: #9E1B32;
+  --accent-dark: #7A1426;
+  --note-bg: #FFF4D6;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --max: 1080px;
+  --narrow: 720px;
+}
