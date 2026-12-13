@@ -14,6 +14,8 @@ export default function Impact() {
           title="Fraud savings"
           ariaLabel={`Fraud savings: ${fraud.map((f) => `£${f.value}M in ${f.label}`).join(', ')}`}
           bars={fraud.map((f, i) => ({ label: f.label, value: f.value, display: `£${f.value}M`, tone: i ? 'gold' : 'red' }))}
+          count
+          badge={`${Math.round(fraud[1].value / fraud[0].value)}× in one year`}
           caption="28% fewer fraudulent claims than the year before · Cholamandalam MS, with BCG"
         />
         <BarChart
@@ -21,8 +23,9 @@ export default function Impact() {
           ariaLabel={`Claim decision time: ${turnaround.before} before, ${turnaround.after} after`}
           bars={[
             { label: 'Before', value: 100, display: turnaround.before, tone: 'red' },
-            { label: 'After', value: 2, display: turnaround.after, tone: 'gold' },
+            { label: 'After', value: 2, display: turnaround.after, tone: 'gold', from: 100 },
           ]}
+          badge="Hours → milliseconds"
           caption="16% of claims approved automatically · Star Health, with Vitraya"
         />
         <Reduction
