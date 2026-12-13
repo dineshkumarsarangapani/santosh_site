@@ -45,7 +45,7 @@ const llms = `# ${profile.name}
 ${profile.pitch}
 
 ## Key facts
-- Right to work: ${profile.rightToWork}
+- Work status: ${profile.rightToWork}
 - Target roles: ${lookingFor.roles.join('; ')}
 - Location: ${lookingFor.where}
 ${proof.map((p) => `- ${p.value} ${p.label} (${p.detail})`).join('\n')}

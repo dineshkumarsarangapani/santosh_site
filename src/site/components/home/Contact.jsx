@@ -15,7 +15,7 @@ export default function Contact() {
           <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
           <div><dt>LinkedIn</dt><dd><a href={linkedin} target="_blank" rel="noreferrer">View my profile</a></dd></div>
           <div><dt>Location</dt><dd>{location}</dd></div>
-          <div><dt>Right to work</dt><dd><Text value={site.profile.rightToWork} /></dd></div>
+          <div><dt>Work status</dt><dd><Text value={site.profile.rightToWork} /></dd></div>
           <div>
             <dt>CV</dt>
             <dd>

@@ -22,10 +22,8 @@ export const site = {
       'I came to actuarial work from the inside of health insurance: underwriting, claims, provider pricing and fraud. I bring the business, clinical and leadership view that turns models into decisions.',
     photo: { src: '/photos/blazer.jpg', alt: 'Dr Santosh Kumar Sarangapani in a grey blazer', width: 640, height: 800 },
     location: 'London, United Kingdom',
-    // Ask Santosh: exact visa type and end date. Shown after the label "Right to work:",
-    // so write it like 'Full right to work in the UK (Graduate visa) until March 2029'.
-    // Then run `npm run cv:pdf` so the PDF matches.
-    rightToWork: '[Right to work: visa type and end date to be confirmed]',
+    // Shown under the label "Work status". Run `npm run cv:pdf` after changing it.
+    rightToWork: 'Graduate visa, valid until December 2028',
     focus: ['Counter fraud', 'Claims analytics', 'Pricing', 'Medical underwriting'],
   },
 

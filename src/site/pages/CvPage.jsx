@@ -17,14 +17,17 @@ export default function CvPage() {
 
       <header className="cv-head">
         <h1>{profile.name}</h1>
-        <p className="cv-title">{profile.title} · {profile.subtitle}</p>
+        <div className="cv-id">
+          <p className="cv-title">{profile.title}</p>
+          <p className="cv-subtitle">{profile.subtitle}</p>
+          <p className="cv-rtw"><Text value={profile.rightToWork} /></p>
+        </div>
         <ul className="cv-contact" aria-label="Contact details">
           <li>{profile.location}</li>
           <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
           <li><a href={contact.linkedin}>{contact.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></li>
           <li><a href={site.url}>{site.url.replace(/^https?:\/\//, '')}</a></li>
         </ul>
-        <p className="cv-rtw"><strong>Right to work:</strong> <Text value={profile.rightToWork.replace(/^\[Right to work: /, '[')} /></p>
       </header>
 
       <section aria-labelledby="cv-profile">

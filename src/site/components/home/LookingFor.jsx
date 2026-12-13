@@ -13,7 +13,7 @@ export default function LookingFor() {
         <dl className="facts">
           <div><dt>Where</dt><dd>{where}</dd></div>
           <div><dt>Sectors</dt><dd>{sectors}</dd></div>
-          <div><dt>Right to work</dt><dd><Text value={site.profile.rightToWork} /></dd></div>
+          <div><dt>Work status</dt><dd><Text value={site.profile.rightToWork} /></dd></div>
           {availability && <div><dt>Available</dt><dd><Text value={availability} /></dd></div>}
         </dl>
       </div>
