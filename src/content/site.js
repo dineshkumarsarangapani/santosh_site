@@ -27,6 +27,14 @@ export const site = {
     focus: ['Pricing', 'Medical underwriting', 'Counter fraud', 'Claims analytics'],
   },
 
+  // Photo stack in the header; the first one shows first.
+  photos: [
+    { src: '/photos/blazer.jpg', alt: 'Dr Santosh Kumar Sarangapani in a grey blazer' },
+    { src: '/photos/bayes.jpg', alt: 'Santosh at Bayes Business School, London' },
+    { src: '/photos/portrait.jpg', alt: 'Formal portrait of Dr Santosh Kumar Sarangapani' },
+    { src: '/photos/casual.jpg', alt: 'Santosh smiling on a boat trip' },
+  ],
+
   // The four numbers under the header. Figures match `impact` below.
   proof: [
     { value: '£12.2M', label: 'fraud savings in one year', detail: '₹114 crore, FY24-25, Cholamandalam MS, with BCG' },

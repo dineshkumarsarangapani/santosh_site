@@ -6,25 +6,19 @@ import Text from '../Text';
 export default function Contact() {
   const { email, linkedin, location, cvLine, cvPdf } = site.contact;
   return (
-    <Section id="contact" kicker="Contact" title="Let's talk">
-      <div className="two-col">
-        <p className="contact-lead">
-          I am happy to talk about manager and lead roles in fraud, claims, pricing or underwriting. Email is the quickest way to reach me.
-        </p>
-        <dl className="facts">
-          <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
-          <div><dt>LinkedIn</dt><dd><a href={linkedin} target="_blank" rel="noreferrer">View my profile</a></dd></div>
-          <div><dt>Location</dt><dd>{location}</dd></div>
-          <div><dt>Work status</dt><dd><Text value={site.profile.rightToWork} /></dd></div>
-          <div>
-            <dt>CV</dt>
-            <dd>
-              {cvLine}{' '}
-              <Link to="/cv">View CV</Link>
-              {cvPdf && <> · <a href={cvPdf} download>Download PDF</a></>}
-            </dd>
-          </div>
-        </dl>
+    <Section id="contact" kicker="Let's talk" title="Contact">
+      <div className="contact">
+        <p className="cv-line">{cvLine}</p>
+        <div className="contact-actions">
+          <Link className="btn btn-gold" to="/cv">View CV</Link>
+          {cvPdf && <a className="btn btn-ghost" href={cvPdf} download>Download PDF</a>}
+        </div>
+        <ul className="contact-list">
+          <li><span>Email</span><a href={`mailto:${email}`}>{email}</a></li>
+          <li><span>LinkedIn</span><a href={linkedin} target="_blank" rel="noreferrer">View my profile</a></li>
+          <li><span>Location</span>{location}</li>
+          <li><span>Work status</span><Text value={site.profile.rightToWork} /></li>
+        </ul>
       </div>
     </Section>
   );

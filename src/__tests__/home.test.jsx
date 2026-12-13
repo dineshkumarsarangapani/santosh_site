@@ -37,16 +37,16 @@ test('credentials line', () => {
   site.credentials.forEach((c) => expect(within(strip).getByText(c)).toBeInTheDocument());
 });
 
-test('four proof numbers come straight after the hero, as plain text', () => {
+test('track record comes straight after the hero, with every figure readable as text', () => {
   renderHome();
-  const proof = document.getElementById('proof');
-  site.proof.forEach((p) => expect(within(proof).getByText(p.value)).toBeInTheDocument());
-  expect(follows(screen.getByRole('heading', { level: 1 }), proof)).toBe(true);
+  const impact = document.getElementById('impact');
+  ['£12.2M', '190 ms', '40%', '14%'].forEach((v) => expect(impact.textContent).toContain(v));
+  expect(follows(screen.getByRole('heading', { level: 1 }), impact)).toBe(true);
 });
 
 test('sections appear in the order a recruiter reads', () => {
   renderHome();
-  const ids = ['proof', 'looking-for', 'results', 'career', 'skills', 'uk', 'qualifications', 'references', 'about', 'contact'];
+  const ids = ['impact', 'looking-for', 'results', 'career', 'uk', 'qualifications', 'references', 'about', 'contact'];
   const els = ids.map((id) => document.getElementById(id));
   els.forEach((el, i) => expect(el, ids[i]).not.toBeNull());
   for (let i = 1; i < els.length; i += 1) expect(follows(els[i - 1], els[i]), `${ids[i - 1]} before ${ids[i]}`).toBe(true);

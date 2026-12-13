@@ -3,23 +3,20 @@ import Section from './Section';
 
 export default function Experience() {
   return (
-    <Section id="career" kicker="Career" title="Experience">
+    <Section id="career" kicker="Career" title="Experience" className="section-alt">
       <ol className="timeline">
         {site.experience.map((e) => (
           <li key={e.org} className="timeline-item">
-            <p className="timeline-date">{e.period}</p>
-            <div className="timeline-body">
+            <div className="timeline-head">
               <h3>{e.org}</h3>
-              <ul className="roles" aria-label={`Roles at ${e.org}`}>
-                {e.roles.map((r) => (
-                  <li key={r.title}>
-                    <span className="role-title">{r.title}</span>
-                    {r.period && <span className="role-period">{r.period}</span>}
-                  </li>
-                ))}
-              </ul>
-              <ul className="bullets">{e.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+              <span className="period">{e.period}</span>
             </div>
+            <ul className="roles" aria-label={`Roles at ${e.org}`}>
+              {e.roles.map((r) => (
+                <li key={r.title}>{r.title}{r.period && <span className="period">{' · '}{r.period}</span>}</li>
+              ))}
+            </ul>
+            <ul className="bullets">{e.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
           </li>
         ))}
       </ol>

@@ -4,14 +4,14 @@ import Text from '../Text';
 
 export default function About() {
   const { paragraphs, outsideWork, photo } = site.about;
-  const { lines } = site.clinical;
+  const { lines, note } = site.clinical;
   return (
-    <Section id="about" kicker="About" title="A clinician who moved into insurance">
+    <Section id="about" kicker="The clinical edge" title="A clinician who moved into insurance">
       <div className="about">
         <div className="about-text">
           {paragraphs.map((p) => <p key={p}>{p}</p>)}
-          <h3 className="group-title">Clinical background</h3>
-          <ul className="plain-list">{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          <ul className="clinical" aria-label="Clinical background">{lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          <p className="muted">{note}</p>
           {outsideWork && <p className="outside"><Text value={outsideWork} /></p>}
         </div>
         <figure className="about-photo">

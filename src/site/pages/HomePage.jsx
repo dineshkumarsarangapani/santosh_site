@@ -1,10 +1,9 @@
 import Hero from '../components/home/Hero';
-import ProofNumbers from '../components/home/ProofNumbers';
+import Impact from '../components/home/Impact';
 import LogoBar from '../components/home/LogoBar';
 import LookingFor from '../components/home/LookingFor';
 import Projects from '../components/home/Projects';
 import Experience from '../components/home/Experience';
-import Skills from '../components/home/Skills';
 import UkFit from '../components/home/UkFit';
 import Qualifications from '../components/home/Qualifications';
 import Testimonials from '../components/home/Testimonials';
@@ -16,12 +15,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <ProofNumbers />
       <LogoBar />
+      <Impact />
       <LookingFor />
       <Projects />
       <Experience />
-      <Skills />
       <UkFit />
       <Qualifications />
       <Testimonials />

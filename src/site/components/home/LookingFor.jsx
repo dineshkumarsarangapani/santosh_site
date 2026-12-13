@@ -5,7 +5,7 @@ import Text from '../Text';
 export default function LookingFor() {
   const { roles, where, sectors, availability } = site.lookingFor;
   return (
-    <Section id="looking-for" kicker="Next role" title="What I'm looking for">
+    <Section id="looking-for" kicker="Next role" title="What I'm looking for" className="section-alt">
       <div className="two-col">
         <ul className="role-list" aria-label="Target roles">
           {roles.map((r) => <li key={r}>{r}</li>)}

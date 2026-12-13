@@ -1,17 +1,30 @@
+/* Colours: three solid brand colours (navy, crimson, gold) on white and cream.
+   No gradients, glows or frosted glass. */
 :root {
-  --paper: #FAF8F4;
-  --paper-2: #F2EEE6;
-  --white: #FFFFFF;
-  --ink: #1C2330;
-  --navy: #14233C;
-  --muted: #5C6470;
-  --line: #E2DCD1;
-  --line-strong: #CFC7B8;
-  --accent: #9E1B32;
-  --accent-dark: #7A1426;
+  --navy: #0B1F3A;
+  --navy-2: #142B4D;
+  --navy-3: #1F3A63;
+  --red: #C8102E;
+  --red-dark: #A00D25;
+  --gold: #F2B705;
+  --gold-dark: #C99600;
+  --ink: #1A1F29;
+  --muted: #5B6472;
+  --line: #E4E1DA;
+  --line-strong: #CFC9BE;
+  --bg: #FFFFFF;
+  --bg-alt: #FBF7F0;
   --note-bg: #FFF4D6;
+  /* Names used by the CV page and shared styles */
+  --paper: var(--bg);
+  --paper-2: var(--bg-alt);
+  --white: #FFFFFF;
+  --accent: var(--red);
+  --accent-dark: var(--red-dark);
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
-  --max: 1080px;
-  --narrow: 720px;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(11, 31, 58, .06), 0 6px 18px rgba(11, 31, 58, .06);
+  --max: 1120px;
+  --narrow: 760px;
 }
