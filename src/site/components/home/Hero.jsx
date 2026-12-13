@@ -25,7 +25,7 @@ export default function Hero() {
           <dl className="hero-facts">
             <div><dt>Based in</dt><dd>{profile.location}</dd></div>
             <div><dt>Work status</dt><dd><Text value={profile.rightToWork} /></dd></div>
-            <div><dt>Looking for</dt><dd>Pricing, underwriting and actuarial roles in health insurance</dd></div>
+            <div><dt>Looking for</dt><dd>Actuarial analyst, pricing and PMI roles</dd></div>
           </dl>
 
           <div className="hero-actions">

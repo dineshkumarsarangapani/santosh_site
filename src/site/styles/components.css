@@ -174,9 +174,12 @@
 .count-num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Looking for ---------- */
-.role-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.looking-summary { font-size: 1.15rem; max-width: 60ch; margin: -12px 0 28px; color: var(--navy); }
+.role-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
 .role-list li { font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem; color: #fff; background: var(--navy); padding: 14px 18px; border-left: 6px solid var(--gold); border-radius: 6px; }
-.role-list li:nth-child(2) { border-left-color: var(--red); }
+.role-list li { font-size: 1.05rem; }
+.role-list li:nth-child(4n+2), .role-list li:nth-child(4n+3) { border-left-color: var(--red); }
+@media (max-width: 520px) { .role-list { grid-template-columns: 1fr; } }
 
 /* ---------- Cards (projects, references) ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
@@ -347,8 +350,8 @@
 
 /* ---------- Print ---------- */
 @media print {
-  @page { size: A4; margin: 14mm 15mm; }
-  body { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.45; }
+  @page { size: A4; margin: 12mm 14mm; }
+  body { background: #fff; color: #000; font-size: 10pt; line-height: 1.38; }
   .site-header, .site-footer, .cookie, .no-print, .hero-actions, .logo-bar, .skip-link, .about-photo, .scene, .hero-photo { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; }
   .hero, #impact, #uk, #references, #contact { background: #fff !important; color: #000; }
@@ -366,9 +369,9 @@
   .cv section { border-bottom: 0; padding: 7pt 0 0; }
   .cv h2 { font-size: 9pt; margin-bottom: 4pt; color: #C8102E; border-bottom: .5pt solid #ccc; padding-bottom: 2pt; }
   .cv h3 { font-size: 10.5pt; margin: 6pt 0 1pt; }
-  .cv p, .cv li { font-size: 10pt; }
+  .cv p, .cv li { font-size: 9.5pt; }
   .cv li { margin: 1pt 0; }
   .cv ul { margin-bottom: 4pt; }
   .cv-period { font-size: 9pt; }
-  .cv-job { break-inside: avoid; }
+  .cv h3 { break-after: avoid; }
 }

@@ -3,9 +3,10 @@ import Section from './Section';
 import Text from '../Text';
 
 export default function LookingFor() {
-  const { roles, where, sectors, availability } = site.lookingFor;
+  const { roles, summary, where, sectors, availability } = site.lookingFor;
   return (
     <Section id="looking-for" kicker="Next role" title="What I'm looking for" className="section-alt">
+      {summary && <p className="looking-summary">{summary}</p>}
       <div className="two-col">
         <ul className="role-list" aria-label="Target roles">
           {roles.map((r) => <li key={r}>{r}</li>)}

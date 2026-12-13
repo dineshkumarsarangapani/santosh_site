@@ -47,6 +47,7 @@ ${profile.pitch}
 ## Key facts
 - Work status: ${profile.rightToWork}
 - Target roles: ${lookingFor.roles.join('; ')}
+- Looking for: ${lookingFor.summary}
 - Location: ${lookingFor.where}
 ${proof.map((p) => `- ${p.value} ${p.label} (${p.detail})`).join('\n')}
 

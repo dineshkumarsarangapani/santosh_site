@@ -14,7 +14,7 @@ export const site = {
     title: 'Business-led Actuarial Professional',
     subtitle: 'Dentist (BDS) · MSc Actuarial Management, Distinction · 11 of 13 IFoA exams',
     statement:
-      'Eight years in health insurance: head of a pricing division, then national head of fraud. I bring actuarial methods, clinical training and operational leadership to pricing and claim-cost decisions.',
+      'Actuarial professional with eight years in health insurance, including head of a pricing division. I bring actuarial methods, clinical training and real claims experience to pricing and product decisions.',
     // Summary paragraph at the top of the CV.
     cvSummary:
       'Eight years in health insurance, rising from trainee to head of a 25-person pricing division at Star Health, then National Head of Investigation and Fraud Mitigation at Cholamandalam MS. I came to actuarial work from the inside: underwriting, claims, provider pricing and fraud, with a clinical background as a dentist. I combine that operational and clinical view with actuarial methods to turn models into decisions that cut claim costs.',
@@ -24,7 +24,7 @@ export const site = {
     location: 'London, United Kingdom',
     // Shown under the label "Work status". Run `npm run cv:pdf` after changing it.
     rightToWork: 'Graduate visa, valid until December 2028',
-    focus: ['Pricing', 'Medical underwriting', 'Counter fraud', 'Claims analytics'],
+    focus: ['Actuarial analysis', 'Health insurance pricing', 'Private medical insurance', 'Insurance strategy'],
   },
 
   // Photo stack in the header; the first one shows first.
@@ -45,10 +45,15 @@ export const site = {
 
   lookingFor: {
     roles: [
-      'Pricing Manager – Health Insurance',
-      'Medical Underwriting Manager',
-      'Actuarial Analyst (Health / PMI)',
+      'Actuarial Analyst',
+      'Actuarial Associate',
+      'R&D Actuarial Analyst',
+      'Pricing Actuarial Analyst',
+      'Insurance Strategist',
+      'PMI Specialist',
     ],
+    // One line under the heading, in plain words.
+    summary: 'Actuarial analyst and associate roles in health and protection insurance: pricing, research and development, PMI and insurance strategy.',
     where: 'London, hybrid or on-site',
     sectors: 'Health and PMI insurers, life and protection insurers, TPAs and MGAs, brokers, reinsurers and actuarial research organisations',
     // Leave null to hide the line.
@@ -285,9 +290,9 @@ export const site = {
   features: { businessIdeas: false },
 
   seo: {
-    title: 'Dr Santosh Kumar Sarangapani — Health Insurance Fraud, Claims & Pricing Leader, London',
+    title: 'Dr Santosh Kumar Sarangapani — Actuarial Analyst, Health Insurance Pricing and PMI, London',
     description:
-      'Business-led actuarial professional in London. Eight years in health insurance: national head of fraud, claims automation and provider pricing. MSc Actuarial Management (Distinction), 11 of 13 IFoA exams.',
+      'Actuarial analyst in London seeking actuarial analyst, associate, pricing and PMI roles. MSc Actuarial Management (Distinction), 11 of 13 IFoA exams, eight years in health insurance pricing, claims and fraud.',
     image: '/og-image.jpg',
     // Paste the codes from Google Search Console and Bing Webmaster Tools (HTML tag method).
     verification: { google: null, bing: null },
@@ -314,16 +319,15 @@ export const site = {
       'SQL',
     ],
     keywords: [
-      'Actuarial Analyst (Health/PMI)',
-      'Senior Pricing Analyst',
-      'Pricing Manager – Health Insurance',
-      'Claims Analytics Manager',
-      'Counter Fraud Manager',
-      'Fraud Analytics Lead',
-      'Medical Underwriting Manager',
-      'Insurance Business Analyst',
-      'Health Insurance Product Manager',
-      'Provider Network Manager',
+      'Actuarial Analyst',
+      'Actuarial Associate',
+      'R&D Actuarial Analyst',
+      'Pricing Actuarial Analyst',
+      'Health Pricing Analyst',
+      'Insurance Strategist',
+      'PMI Specialist',
+      'Private Medical Insurance',
+      'Health and Protection Actuarial',
     ],
   },
 };

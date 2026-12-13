@@ -31,6 +31,7 @@ export function personSchema() {
     sameAs: [contact.linkedin],
     address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
     knowsAbout: seo.knowsAbout,
+    seeks: { '@type': 'Demand', description: lookingFor.summary },
     hasOccupation: lookingFor.roles.map((name) => ({
       '@type': 'Occupation',
       name,
@@ -100,11 +101,11 @@ export function pageMeta(pathname, posts = []) {
   }
 
   if (cleanPath === '/cv') {
-    const title = `CV — ${name} | Health Insurance Fraud, Claims & Pricing`;
+    const title = `CV — ${name} | Actuarial Analyst, Health Insurance Pricing and PMI`;
     return {
       ...base,
       title,
-      description: `CV of ${name}: national head of health insurance fraud, claims automation and provider pricing; MSc Actuarial Management (Distinction); London.`,
+      description: `CV of ${name}, actuarial analyst in London: MSc Actuarial Management (Distinction), 11 of 13 IFoA exams, eight years in health insurance pricing, claims and fraud.`,
       canonical: abs('/cv'),
       jsonLd: graph({
         '@type': 'ProfilePage',
