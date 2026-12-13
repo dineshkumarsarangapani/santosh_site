@@ -1,15 +1,14 @@
-/* Colours: navy and gold on white and cream. Gold fills sit on navy;
-   on light backgrounds, text uses the deeper gold so it stays readable.
-   No gradients, glows or frosted glass. */
+/* Colours: navy leads; crimson for buttons and accents; gold for thin
+   lines, numbers and highlights. No full red or yellow bands, and no
+   gradients, glows or frosted glass. */
 :root {
   --navy: #0B1F3A;
   --navy-2: #142B4D;
   --navy-3: #1F3A63;
-  /* 'red' is now the deep gold used for text and links on light backgrounds */
-  --red: #8A6508;
-  --red-dark: #6B4E05;
-  --gold: #E0AA2E;
-  --gold-dark: #B8860B;
+  --red: #C8102E;
+  --red-dark: #A00D25;
+  --gold: #F2B705;
+  --gold-dark: #C99600;
   --ink: #1A1F29;
   --muted: #5B6472;
   --line: #E4E1DA;
